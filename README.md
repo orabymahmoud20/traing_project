@@ -274,3 +274,5 @@ oraby-portfolio/
 │       └── ScrollProgress.jsx
 └── README.md
 ```
+#   t r a i n g _ p r o j e c t _ f i n a l  
+ 
