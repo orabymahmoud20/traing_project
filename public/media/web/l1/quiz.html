@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodTech Web & HTML Masterclass — Quiz & Presentation</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tone.js for game sounds without external audio URLs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Inter & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              bg: '#151329',
+              darkPurple: '#29213F',
+              lavender: '#B98BEF',
+              cyan: '#79D9F2',
+              pink: '#E5A4D5',
+              offwhite: '#F7F5FC',
+              surface: 'rgba(41, 33, 63, 0.65)',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Montserrat', 'sans-serif'],
+            mono: ['Fira Code', 'monospace']
+          },
+          boxShadow: {
+            'glow-cyan': '0 0 25px rgba(121, 217, 242, 0.35)',
+            'glow-lavender': '0 0 25px rgba(185, 139, 239, 0.35)',
+            'glow-pink': '0 0 25px rgba(229, 164, 213, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #151329;
+      color: #F7F5FC;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(185, 139, 239, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(121, 217, 242, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(229, 164, 213, 0.05) 0%, transparent 60%);
+      background-attachment: fixed;
+    }
+
+    /* Luminous geometric mesh grid */
+    .bg-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(185, 139, 239, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(185, 139, 239, 0.04) 1px, transparent 1px);
+    }
+
+    /* Thin luminous dividers */
+    .luminous-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #79D9F2, #B98BEF, transparent);
+    }
+    .luminous-line-vertical {
+      width: 1px;
+      background: linear-gradient(180deg, transparent, #B98BEF, #79D9F2, transparent);
+    }
+
+    /* Keyframe pulse */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.05); opacity: 1; filter: drop-shadow(0 0 8px #79D9F2); }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+    .animate-pulse-ring {
+      animation: pulse-ring 3s infinite ease-in-out;
+    }
+
+    /* 16:9 Presentation Frame */
+    .aspect-16-9 {
+      aspect-ratio: 16 / 9;
+    }
+
+    /* Custom Glass Panel */
+    .glass-panel {
+      background: rgba(41, 33, 63, 0.55);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(185, 139, 239, 0.18);
+    }
+
+    .glass-panel-active {
+      background: rgba(56, 45, 87, 0.7);
+      border-color: rgba(121, 217, 242, 0.5);
+      box-shadow: 0 0 20px rgba(121, 217, 242, 0.2);
+    }
+
+    /* Progress bar smooth */
+    .progress-bar-fill {
+      transition: width 1s linear;
+    }
+  </style>
+</head>
+
+<body class="h-full flex flex-col justify-between selection:bg-brand-lavender selection:text-brand-bg bg-grid">
+  <!-- Top Navigation Header -->
+  <header class="glass-panel border-b border-brand-lavender/20 sticky top-0 z-50 px-4 md:px-8 py-3.5 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-lavender to-brand-cyan flex items-center justify-center shadow-glow-cyan text-brand-bg font-black">
+        <i data-lucide="utensils" class="w-5 h-5"></i>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs uppercase tracking-widest font-mono text-brand-cyan">Tech &amp; Food Delivery</span>
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-brand-pink/20 text-brand-pink border border-brand-pink/30 font-mono">Module 01</span>
+        </div>
+        <h1 class="text-sm md:text-base font-bold font-display tracking-tight text-white flex items-center gap-2">
+          From Restaurant App to HTML Architecture
+        </h1>
+      </div>
+    </div>
+
+    <!-- Mode Switcher & Stats -->
+    <div class="flex items-center gap-3">
+      <!-- Deck / Quiz Mode Switcher -->
+      <div class="bg-brand-darkPurple/80 p-1 rounded-xl border border-brand-lavender/30 flex items-center text-xs">
+        <button id="nav-btn-quiz" onclick="switchView('quiz')" class="px-3.5 py-1.5 rounded-lg font-medium transition-all duration-200 flex items-center gap-1.5 bg-brand-lavender text-brand-bg font-bold shadow-glow-lavender">
+          <i data-lucide="brain" class="w-3.5 h-3.5"></i>
+          <span>Knowledge Quiz</span>
+        </button>
+        <button id="nav-btn-slides" onclick="switchView('slides')" class="px-3.5 py-1.5 rounded-lg font-medium transition-all duration-200 flex items-center gap-1.5 text-brand-offwhite/80 hover:text-white hover:bg-brand-darkPurple">
+          <i data-lucide="presentation" class="w-3.5 h-3.5"></i>
+          <span>16:9 Presentation</span>
+        </button>
+      </div>
+
+      <!-- Sound Mute Toggle -->
+      <button id="sound-toggle" onclick="toggleAudio()" title="Sound Effects" class="p-2 rounded-xl glass-panel text-brand-cyan hover:text-white border border-brand-lavender/30 hover:border-brand-cyan transition-colors">
+        <i data-lucide="volume-2" id="sound-icon" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 lg:p-8 flex flex-col justify-center">
+
+    <!-- ======================================================== -->
+    <!-- VIEW 1: INTERACTIVE QUIZ ENGINE                         -->
+    <!-- ======================================================== -->
+    <div id="view-quiz" class="w-full max-w-4xl mx-auto space-y-6">
+      
+      <!-- Quiz Header Card: Level, Streak, Timer, Score -->
+      <div class="glass-panel rounded-2xl p-4 md:p-5 flex flex-wrap items-center justify-between gap-4 border border-brand-lavender/25">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-xl bg-brand-darkPurple border border-brand-lavender/40 flex items-center justify-center">
+            <span id="quiz-progress-text" class="font-display font-black text-brand-lavender text-lg">1/7</span>
+          </div>
+          <div>
+            <div class="text-xs uppercase tracking-wider text-brand-offwhite/60 font-mono">Real-World Concept</div>
+            <div id="quiz-concept-tag" class="text-sm font-semibold text-brand-cyan">Client vs Server &amp; Food App</div>
+          </div>
+        </div>
+
+        <!-- Timer circular / bar indicator -->
+        <div class="flex items-center gap-6">
+          <!-- Countdown Display -->
+          <div class="flex items-center gap-2">
+            <div class="relative w-11 h-11 flex items-center justify-center">
+              <svg class="w-11 h-11 -rotate-90" viewBox="0 0 36 36">
+                <path class="text-brand-darkPurple stroke-current" stroke-width="3.5" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                <path id="timer-circle" class="text-brand-cyan stroke-current transition-all duration-1000 ease-linear" stroke-width="3.5" stroke-dasharray="100, 100" stroke-linecap="round" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+              </svg>
+              <span id="timer-number" class="absolute font-mono font-bold text-sm text-brand-cyan">20</span>
+            </div>
+            <div class="hidden sm:block">
+              <div class="text-[10px] uppercase font-mono text-brand-offwhite/50">Time Left</div>
+              <div class="text-xs text-brand-offwhite/90 font-medium">Secs remaining</div>
+            </div>
+          </div>
+
+          <!-- Streak Badge -->
+          <div class="flex items-center gap-2 bg-brand-darkPurple/80 px-3.5 py-1.5 rounded-xl border border-brand-pink/30 shadow-sm">
+            <i data-lucide="flame" class="w-5 h-5 text-brand-pink animate-bounce"></i>
+            <div>
+              <div class="text-[10px] uppercase font-mono text-brand-pink">Streak</div>
+              <div id="quiz-streak" class="text-sm font-black font-mono text-white">x0</div>
+            </div>
+          </div>
+
+          <!-- Total Score -->
+          <div class="flex items-center gap-2 bg-brand-darkPurple/80 px-3.5 py-1.5 rounded-xl border border-brand-lavender/30 shadow-sm">
+            <i data-lucide="award" class="w-5 h-5 text-brand-lavender"></i>
+            <div>
+              <div class="text-[10px] uppercase font-mono text-brand-lavender">Score</div>
+              <div id="quiz-score" class="text-sm font-black font-mono text-white">000</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Global Quiz Linear Progress Bar -->
+      <div class="w-full bg-brand-darkPurple/60 rounded-full h-1.5 overflow-hidden p-0.5 border border-brand-lavender/20">
+        <div id="quiz-linear-bar" class="h-full bg-gradient-to-r from-brand-lavender via-brand-pink to-brand-cyan rounded-full w-[14%] transition-all duration-300"></div>
+      </div>
+
+      <!-- Question Card Container -->
+      <div id="question-card" class="glass-panel rounded-3xl p-6 md:p-8 relative overflow-hidden transition-all duration-300">
+        
+        <!-- Glowing accent orb in corner -->
+        <div class="absolute -right-16 -top-16 w-48 h-48 bg-brand-lavender/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <!-- Storyline Analogy Banner -->
+        <div class="flex items-center justify-between mb-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-darkPurple/90 border border-brand-lavender/30 text-xs font-medium text-brand-lavender">
+            <i data-lucide="coffee" class="w-3.5 h-3.5 text-brand-cyan"></i>
+            <span id="analogy-badge">The Delivery Analogy</span>
+          </div>
+
+          <!-- Hint Lifeline Button -->
+          <button id="hint-btn" onclick="revealHint()" class="group inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-lavender/10 hover:bg-brand-lavender/20 text-brand-lavender border border-brand-lavender/30 transition-all text-xs">
+            <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-yellow-300 group-hover:scale-110 transition-transform"></i>
+            <span id="hint-btn-label">Need a Hint? (-10 pts)</span>
+          </button>
+        </div>
+
+        <!-- Question Title -->
+        <h2 id="question-text" class="text-xl md:text-2xl font-bold font-display text-white mb-3 leading-snug">
+          When you pick a Margherita Pizza on your smartphone delivery app and press "Order Now", what technical role is your smartphone performing?
+        </h2>
+
+        <!-- Context Code Snippet (Optional per question) -->
+        <div id="code-snippet-box" class="hidden my-4 p-4 rounded-xl bg-black/40 border border-brand-lavender/20 font-mono text-xs md:text-sm text-brand-cyan overflow-x-auto">
+          <code>&lt;button&gt;Order Now&lt;/button&gt;</code>
+        </div>
+
+        <!-- Hint Banner (Initially Hidden) -->
+        <div id="hint-box" class="hidden mb-6 p-3.5 rounded-xl bg-brand-darkPurple/90 border border-yellow-500/40 text-yellow-200 text-xs flex items-start gap-2.5 animate-fadeIn">
+          <i data-lucide="sparkles" class="w-4 h-4 text-yellow-300 flex-shrink-0 mt-0.5"></i>
+          <span id="hint-text">Think about who requests the meal and who prepares and serves it!</span>
+        </div>
+
+        <!-- Answers Grid -->
+        <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mt-6">
+          <!-- Dynamically populated options -->
+        </div>
+
+        <!-- Interactive Feedback Drawer (Positive or Negative Reinforcement) -->
+        <div id="feedback-drawer" class="hidden mt-6 pt-5 border-t border-brand-lavender/20 transition-all">
+          <div id="feedback-header" class="flex items-center gap-2 mb-2">
+            <div id="feedback-icon" class="w-6 h-6 rounded-full flex items-center justify-center font-bold"></div>
+            <span id="feedback-title" class="font-display font-bold text-base"></span>
+          </div>
+          <p id="feedback-explanation" class="text-sm text-brand-offwhite/80 leading-relaxed pl-8"></p>
+          
+          <div class="mt-4 flex justify-end">
+            <button id="next-q-btn" onclick="nextQuestion()" class="px-6 py-2.5 rounded-xl font-bold font-display bg-gradient-to-r from-brand-lavender to-brand-cyan text-brand-bg hover:opacity-90 shadow-glow-cyan flex items-center gap-2 transition-all">
+              <span>Next Concept</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Quick Concept Bar Footer -->
+      <div class="grid grid-cols-3 gap-3 text-center">
+        <div class="glass-panel p-3 rounded-xl border border-brand-lavender/20">
+          <span class="block text-[11px] font-mono text-brand-offwhite/50 uppercase">Architecture</span>
+          <span class="text-xs font-semibold text-brand-cyan">Client ➔ Server</span>
+        </div>
+        <div class="glass-panel p-3 rounded-xl border border-brand-lavender/20">
+          <span class="block text-[11px] font-mono text-brand-offwhite/50 uppercase">Web Trinity</span>
+          <span class="text-xs font-semibold text-brand-lavender">HTML · CSS · JS</span>
+        </div>
+        <div class="glass-panel p-3 rounded-xl border border-brand-lavender/20">
+          <span class="block text-[11px] font-mono text-brand-offwhite/50 uppercase">Browser Pipeline</span>
+          <span class="text-xs font-semibold text-brand-pink">Code ➔ DOM ➔ Screen</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- VIEW 2: QUIZ COMPLETED SUMMARY SCREEN                    -->
+    <!-- ======================================================== -->
+    <div id="view-result" class="hidden w-full max-w-2xl mx-auto glass-panel rounded-3xl p-8 md:p-10 border border-brand-lavender/30 text-center relative overflow-hidden">
+      <div class="absolute -top-24 -left-24 w-60 h-60 bg-brand-cyan/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -right-24 w-60 h-60 bg-brand-pink/15 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-tr from-brand-lavender to-brand-cyan flex items-center justify-center text-brand-bg mb-6 shadow-glow-lavender">
+        <i data-lucide="trophy" class="w-10 h-10"></i>
+      </div>
+
+      <span class="text-xs font-mono uppercase tracking-widest text-brand-cyan">Session Completed</span>
+      <h2 class="text-3xl font-display font-extrabold text-white mt-1 mb-2">Web Architect Certification</h2>
+      <p id="result-tagline" class="text-sm text-brand-offwhite/70 max-w-md mx-auto mb-8">
+        You successfully modeled the entire Food Ordering Journey through Client, Server, and HTML!
+      </p>
+
+      <!-- Metrics Row -->
+      <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto mb-8">
+        <div class="bg-brand-darkPurple/80 p-4 rounded-2xl border border-brand-lavender/20">
+          <div class="text-[10px] uppercase font-mono text-brand-offwhite/50">Final Score</div>
+          <div id="final-score-val" class="text-2xl font-black font-mono text-brand-cyan mt-1">700</div>
+        </div>
+        <div class="bg-brand-darkPurple/80 p-4 rounded-2xl border border-brand-lavender/20">
+          <div class="text-[10px] uppercase font-mono text-brand-offwhite/50">Accuracy</div>
+          <div id="final-accuracy-val" class="text-2xl font-black font-mono text-brand-lavender mt-1">100%</div>
+        </div>
+        <div class="bg-brand-darkPurple/80 p-4 rounded-2xl border border-brand-lavender/20">
+          <div class="text-[10px] uppercase font-mono text-brand-offwhite/50">Best Streak</div>
+          <div id="final-streak-val" class="text-2xl font-black font-mono text-brand-pink mt-1">x7</div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col sm:flex-row gap-3 justify-center items-center">
+        <button onclick="restartQuiz()" class="w-full sm:w-auto px-6 py-3 rounded-xl font-bold font-display bg-brand-darkPurple text-brand-offwhite border border-brand-lavender/40 hover:bg-brand-darkPurple/60 transition flex items-center justify-center gap-2">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          <span>Retry Assessment</span>
+        </button>
+        <button onclick="switchView('slides')" class="w-full sm:w-auto px-7 py-3 rounded-xl font-bold font-display bg-gradient-to-r from-brand-lavender to-brand-cyan text-brand-bg shadow-glow-cyan hover:opacity-95 transition flex items-center justify-center gap-2">
+          <i data-lucide="presentation" class="w-4 h-4"></i>
+          <span>Review 12-Slide Deck</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- VIEW 3: 16:9 FUTURISTIC DARK-TECH PRESENTATION DECK     -->
+    <!-- ======================================================== -->
+    <div id="view-slides" class="hidden w-full flex flex-col items-center justify-center">
+      
+      <!-- Slide Control Bar -->
+      <div class="w-full max-w-5xl flex items-center justify-between mb-3 px-2">
+        <div class="flex items-center gap-2">
+          <span class="text-xs uppercase font-mono text-brand-cyan">Presentation Mode</span>
+          <span class="text-xs text-brand-offwhite/40">|</span>
+          <span id="slide-indicator" class="text-xs font-mono text-brand-lavender font-bold">Slide 01 / 12</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="prevSlide()" class="p-2 rounded-xl glass-panel text-brand-offwhite hover:text-brand-cyan hover:border-brand-cyan transition">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+          <button onclick="nextSlide()" class="p-2 rounded-xl glass-panel text-brand-offwhite hover:text-brand-cyan hover:border-brand-cyan transition">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+          <button onclick="toggleDeckFullscreen()" class="p-2 rounded-xl glass-panel text-brand-offwhite hover:text-brand-pink transition" title="Toggle Fullscreen">
+            <i data-lucide="maximize" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- 16:9 Slide Stage Screen -->
+      <div id="deck-stage" class="w-full max-w-5xl aspect-16-9 bg-[#151329] border border-brand-lavender/30 rounded-2xl shadow-2xl relative overflow-hidden flex flex-col justify-between p-6 sm:p-10 md:p-12 transition-all">
+        
+        <!-- Subtle slide background grid line & gradient accents -->
+        <div class="absolute inset-0 bg-grid opacity-30 pointer-events-none"></div>
+        <div class="absolute top-0 right-0 w-80 h-80 bg-brand-lavender/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-80 h-80 bg-brand-cyan/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <!-- Dynamic Slide Content Target -->
+        <div id="slide-content-area" class="relative z-10 w-full h-full flex flex-col justify-between">
+          <!-- Injected via JavaScript -->
+        </div>
+
+        <!-- Slide Footer Meta -->
+        <div class="relative z-10 flex items-center justify-between pt-4 border-t border-brand-lavender/10 text-[10px] font-mono text-brand-offwhite/40">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-brand-cyan"></span>
+            <span>FOOD DELIVERY ANALOGY TO WEB ENGINEERING</span>
+          </div>
+          <div>CLIENT &bull; SERVER &bull; HTML &bull; DOM TREE</div>
+          <div id="slide-num-footer">01 / 12</div>
+        </div>
+      </div>
+
+      <!-- Slide Quick Thumbnails Bar -->
+      <div class="w-full max-w-5xl mt-4 flex items-center justify-center gap-2 overflow-x-auto py-2">
+        <div id="slide-pills" class="flex items-center gap-1.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer Note -->
+  <footer class="glass-panel border-t border-brand-lavender/10 py-3 px-6 text-center text-xs text-brand-offwhite/50 font-mono">
+    <span>Interactive Concept System &bull; Palette: <span class="text-brand-lavender">#B98BEF</span>, <span class="text-brand-cyan">#79D9F2</span>, <span class="text-brand-pink">#E5A4D5</span>, <span class="text-[#151329] bg-white/10 px-1 rounded">#151329</span></span>
+  </footer>
+
+  <script>
+    /* ========================================================
+       1. SOUND EFFECTS (Tone.js Synthetic Engine)
+       ======================================================== */
+    let audioEnabled = true;
+    let synth = null;
+
+    function initAudio() {
+      if (!synth && window.Tone) {
+        synth = new Tone.PolySynth(Tone.Synth).toDestination();
+        synth.volume.value = -12;
+      }
+    }
+
+    function playSound(type) {
+      if (!audioEnabled) return;
+      try {
+        initAudio();
+        if (Tone.context.state !== 'running') {
+          Tone.context.resume();
+        }
+        const now = Tone.now();
+        if (type === 'correct') {
+          synth.triggerAttackRelease(['C5', 'G5', 'C6'], '16n', now);
+        } else if (type === 'wrong') {
+          synth.triggerAttackRelease(['F3', 'C3'], '16n', now);
+        } else if (type === 'streak') {
+          synth.triggerAttackRelease(['E5', 'G#5', 'B5', 'E6'], '12n', now);
+        } else if (type === 'tick') {
+          synth.triggerAttackRelease('A4', '64n', now, 0.05);
+        } else if (type === 'hint') {
+          synth.triggerAttackRelease(['D5', 'A5'], '16n', now);
+        }
+      } catch (e) {
+        // Audio policy fallback
+      }
+    }
+
+    function toggleAudio() {
+      audioEnabled = !audioEnabled;
+      const icon = document.getElementById('sound-icon');
+      if (audioEnabled) {
+        icon.setAttribute('data-lucide', 'volume-2');
+      } else {
+        icon.setAttribute('data-lucide', 'volume-x');
+      }
+      lucide.createIcons();
+    }
+
+    /* ========================================================
+       2. QUIZ DATA: Correlated Directly to the 7-Slide Lesson
+       ======================================================== */
+    const quizQuestions = [
+      {
+        id: 1,
+        slideRef: "Slide 2 & 3",
+        concept: "Client & Customer Request",
+        badge: "Real-Life Example ➔ Tech",
+        question: "When you browse pizzas on your smartphone food app and tap 'Place Order', which web component does your smartphone represent?",
+        code: null,
+        options: [
+          { text: "The Server", correct: false, note: "The server is the restaurant kitchen/database that processes your food." },
+          { text: "The Client", correct: true, note: "Exactly! The customer's device requesting meals or web pages acts as the Client." },
+          { text: "The Database", correct: false, note: "The database stores food recipes, not your handheld device." },
+          { text: "The CSS File", correct: false, note: "CSS styles the buttons, it is not the requesting hardware/software client." }
+        ],
+        hint: "The customer holds this device to initiate an order request to the restaurant.",
+        feedbackPositive: "Brilliant! Just like the diner uses their phone to order food, your browser or device acts as the Client requesting data.",
+        feedbackNegative: "Not quite. Remember our analogy: the customer making the order on their phone is the Client sending a request!"
+      },
+      {
+        id: 2,
+        slideRef: "Slide 3",
+        concept: "The Server & Restaurant System",
+        badge: "Client ➔ Request ➔ Server ➔ Response",
+        question: "In our food delivery analogy, what is the role of the restaurant's computer system that receives the order and confirms it?",
+        code: null,
+        options: [
+          { text: "The Web Browser", correct: false, note: "The browser is what the customer views the app in." },
+          { text: "The Server", correct: true, note: "Spot on! The restaurant's system receives the order (request) and returns confirmation (response)." },
+          { text: "The HTML Tag", correct: false, note: "An HTML tag is markup syntax, not the remote processing system." },
+          { text: "The Wi-Fi Router", correct: false, note: "The router transmits network packets, not the restaurant's business system." }
+        ],
+        hint: "Think about who processes the pizza request and prepares the response.",
+        feedbackPositive: "Correct! The Server acts like the restaurant back-office: listening for orders, processing them, and sending back food or data.",
+        feedbackNegative: "Remember: Client sends the request, and the Server processes the request and sends back a response!"
+      },
+      {
+        id: 3,
+        slideRef: "Slide 4",
+        concept: "Connecting Website to HTML",
+        badge: "The Web Trinity (HTML / CSS / JS)",
+        question: "Look at the restaurant snippet below. What is the fundamental duty of HTML in this food menu website?",
+        code: `<h1>Pizza Restaurant</h1>\n<p>Margherita Pizza - $10</p>\n<button>Order Now</button>`,
+        options: [
+          { text: "Adding 3D animations and hover transitions", correct: false, note: "CSS and JavaScript handle animations." },
+          { text: "Building the skeletal structure and content elements", correct: true, note: "Yes! HTML organizes the restaurant title, menu item, price, and button." },
+          { text: "Processing credit card payments securely", correct: false, note: "Payment processing happens on secure backend servers." },
+          { text: "Optimizing the internet speed of the user's phone", correct: false, note: "HTML does not alter ISP connection speeds." }
+        ],
+        hint: "HTML acts as the walls and bones: headers, paragraphs, and raw buttons.",
+        feedbackPositive: "Nailed it! HTML builds the essential structure — the title <h1>, description <p>, and the order <button>.",
+        feedbackNegative: "Review Slide 4: HTML creates the structure and organizes content; CSS styles it; JavaScript adds interactivity."
+      },
+      {
+        id: 4,
+        slideRef: "Slide 4",
+        concept: "CSS vs JavaScript in Food Apps",
+        badge: "Styling vs Behavior",
+        question: "When you tap 'Order Now' and the pizza immediately adds to your cart with a running total calculation, which technology handles this dynamic behavior?",
+        code: `// Tapping triggers a live cart update!\naddToCart('Margherita', 10);`,
+        options: [
+          { text: "CSS (Cascading Style Sheets)", correct: false, note: "CSS makes the button look colorful and styled, not calculate items." },
+          { text: "JavaScript", correct: true, note: "Exactly! JavaScript handles interactivity and cart actions." },
+          { text: "<!DOCTYPE html>", correct: false, note: "DOCTYPE tells the browser which HTML version is used." },
+          { text: "<head> tag", correct: false, note: "The <head> stores metadata and title." }
+        ],
+        hint: "Which language makes buttons active and handles logic on click?",
+        feedbackPositive: "Perfect! JavaScript makes things happen when clicked — calculating costs and updating the cart.",
+        feedbackNegative: "Remember: HTML provides the button, CSS makes it pretty, but JavaScript executes the action when clicked!"
+      },
+      {
+        id: 5,
+        slideRef: "Slide 5",
+        concept: "HTML Structure: <head> vs <body>",
+        badge: "Page Anatomy",
+        question: "In an online food menu, where should the restaurant's visible dishes, images, and prices be placed inside the HTML code?",
+        code: `<!DOCTYPE html>\n<html>\n  <head> <!-- Page metadata --> </head>\n  <body> <!-- Visible content --> </body>\n</html>`,
+        options: [
+          { text: "Inside the <head> element", correct: false, note: "The <head> contains unseen metadata like <title> and link tags." },
+          { text: "Inside the <body> element", correct: true, note: "Right! The <body> contains all visible elements on the screen." },
+          { text: "Above the <!DOCTYPE html>", correct: false, note: "Nothing belongs above the DOCTYPE declaration." },
+          { text: "Inside a CSS comment", correct: false, note: "Comments are ignored by the browser parser." }
+        ],
+        hint: "Head holds background information; Body displays everything the customer sees.",
+        feedbackPositive: "100% correct! The <body> holds the visible website content (food photos, menu items, prices).",
+        feedbackNegative: "Caution! The <head> is for internal browser settings & titles. All visible food items go inside the <body>."
+      },
+      {
+        id: 6,
+        slideRef: "Slide 6",
+        concept: "Browser Rendering Pipeline",
+        badge: "From Code to Screen",
+        question: "When the browser downloads the food menu HTML from the server, what internal tree structure does it build to represent the page elements?",
+        code: null,
+        options: [
+          { text: "The DOM (Document Object Model) Tree", correct: true, note: "Exactly! It parses HTML nodes into a structured DOM tree." },
+          { text: "The Kitchen Recipe Matrix", correct: false, note: "A funny cooking phrase, not browser computer science!" },
+          { text: "A Raw Binary Bitmap", correct: false, note: "Raster bitmaps happen much later during painting." },
+          { text: "The DNS Cache Table", correct: false, note: "DNS maps domains to IP addresses." }
+        ],
+        hint: "Abbreviated as DOM: Document Object Model.",
+        feedbackPositive: "Spectacular! The browser parses raw HTML into the Document Object Model (DOM) tree before styling and rendering.",
+        feedbackNegative: "Check Slide 6: HTML code transforms into a DOM tree, merges with CSS styles, and displays on the screen."
+      },
+      {
+        id: 7,
+        slideRef: "Slide 7",
+        concept: "Complete System Summary",
+        badge: "Foundations of Web Engineering",
+        question: "Which of the following statements summarizes the fundamental workflow of the web as learned today?",
+        code: `Client (Request) ➔ Server (Response) ➔ Browser builds DOM ➔ Visible Page`,
+        options: [
+          { text: "A Client sends a request, the Server responds, and the Browser turns HTML into a visible page", correct: true, note: "Spotless! This is the core pillar of how the entire World Wide Web operates." },
+          { text: "The Server is the customer's phone, while HTML is used to cook food", correct: false, note: "Roles reversed and misunderstood." },
+          { text: "Browsers directly compile C++ to deliver food boxes", correct: false, note: "Incorrect." },
+          { text: "CSS replaces the need for any HTML or web servers", correct: false, note: "CSS cannot exist without HTML structure." }
+        ],
+        hint: "Re-read the 5-point summary in Slide 7.",
+        feedbackPositive: "Congratulations! You have mastered the complete journey from ordering food to browser rendering!",
+        feedbackNegative: "Take a breath: Review our summary slide: Client requests, Server responds, HTML structures, and the Browser renders!"
+      }
+    ];
+
+    /* ========================================================
+       3. PRESENTATION SLIDES DATA (12-Slide Dark-Tech Deck)
+       ======================================================== */
+    const presentationSlides = [
+      {
+        id: 1,
+        title: "Session Objectives",
+        subtitle: "What Will We Learn Today?",
+        layout: "layout-1",
+        number: "01",
+        arabicRef: "Slide 1 — أهداف الجلسة",
+        content: {
+          points: [
+            "Understand how web pages work under the hood.",
+            "Identify the difference between a Client and a Server.",
+            "Recognize the unique roles of HTML, CSS, and JavaScript.",
+            "Master the basic skeleton of an HTML document.",
+            "Trace how a browser turns code into a visible web page."
+          ],
+          analogy: "Setting up our food delivery mission: how code feeds the modern web."
+        }
+      },
+      {
+        id: 2,
+        title: "A Real-Life Example",
+        subtitle: "How Do We Order Food Online?",
+        layout: "layout-2",
+        number: "02",
+        arabicRef: "Slide 2 — مثال من الواقع",
+        content: {
+          step1: "Imagine opening an app on your smartphone to crave a burger.",
+          step2: "You choose your restaurant and pick your favorite meal.",
+          step3: "The app packages your order and sends it to the restaurant.",
+          step4: "The restaurant kitchen acknowledges and returns a confirmed receipt."
+        }
+      },
+      {
+        id: 3,
+        title: "From Real Life to Tech",
+        subtitle: "The Client and the Server",
+        layout: "layout-3",
+        number: "03",
+        arabicRef: "Slide 3 — من الواقع إلى التقنية",
+        content: {
+          left: "Customer & Device = The Client",
+          leftSub: "The handheld smartphone initiating queries, menus, and orders.",
+          right: "Restaurant System = The Server",
+          rightSub: "The powerhouse machine storing menu items, processing logic, and dispatching responses.",
+          formula: "Client ➔ Request ➔ Server ➔ Response"
+        }
+      },
+      {
+        id: 4,
+        title: "The Web Trinity",
+        subtitle: "What Makes the Food Website?",
+        layout: "layout-4",
+        number: "04",
+        arabicRef: "Slide 4 — تشريح صفحة الويب",
+        content: {
+          html: "HTML: The Bones (Menu items, food titles, prices, order buttons).",
+          css: "CSS: The Visual Dressing (Colors, fonts, spacing, brand theme).",
+          js: "JavaScript: The Muscles (Cart calculations, click animations, live tracking)."
+        }
+      },
+      {
+        id: 5,
+        title: "Code to Reality",
+        subtitle: "Interactive HTML Dissection",
+        layout: "layout-5",
+        number: "05",
+        arabicRef: "Slide 4 (Cont.) — كود الوجبة",
+        content: {
+          code: `<h1>Pizza Restaurant</h1>\n<p>Margherita Pizza - $10</p>\n<button>Order Now</button>`,
+          h1Desc: "Defines the primary restaurant brand headline.",
+          pDesc: "Specifies the meal description and cost.",
+          btnDesc: "Interactive element waiting for user action."
+        }
+      },
+      {
+        id: 6,
+        title: "Understanding HTML Structure",
+        subtitle: "How Is a Web Page Organized?",
+        layout: "layout-6",
+        number: "06",
+        arabicRef: "Slide 5 — هيكل صفحة HTML",
+        content: {
+          doctype: "<!DOCTYPE html> : Declares current HTML5 document standards.",
+          html: "<html> : The root container enclosing all code.",
+          head: "<head> : Hidden metadata, page title, styles, and viewport.",
+          body: "<body> : Everything visible to the food customer on screen."
+        }
+      },
+      {
+        id: 7,
+        title: "System KPI & Metrics",
+        subtitle: "Key Performance Indicators",
+        layout: "layout-7",
+        number: "07",
+        arabicRef: "Slide KPI & Performance",
+        content: {
+          kpi1: { label: "Client Request Latency", value: "99.8%", note: "Fast app response" },
+          kpi2: { label: "HTML DOM Parse Rate", value: "60 FPS", note: "Smooth UI redraws" },
+          kpi3: { label: "Server Order Throughput", value: "100%", note: "Zero dropped orders" }
+        }
+      },
+      {
+        id: 8,
+        title: "From Code to Screen",
+        subtitle: "How Does the Browser Display a Web Page?",
+        layout: "layout-8",
+        number: "08",
+        arabicRef: "Slide 6 — من الكود إلى الشاشة",
+        content: {
+          steps: [
+            "1. Browser receives raw HTML packets from the Server.",
+            "2. Parser analyzes tags & attributes sequentially.",
+            "3. Builds the DOM (Document Object Model) hierarchy.",
+            "4. Applies CSS styling rules & calculates physical geometry.",
+            "5. Paints pixels onto the screen for the user to enjoy."
+          ]
+        }
+      },
+      {
+        id: 9,
+        title: "Architecture Comparison",
+        subtitle: "Client vs Server Dynamics",
+        layout: "layout-9",
+        number: "09",
+        arabicRef: "Slide 3 & 4 Comparison",
+        content: {
+          clientCol: "Client Responsibilities: Render UI, capture touch taps, send HTTP requests, play sounds.",
+          serverCol: "Server Responsibilities: Secure database, food inventory check, authentication, response dispatch."
+        }
+      },
+      {
+        id: 10,
+        title: "Pipeline Process",
+        subtitle: "Three Luminous Stages of Delivery",
+        layout: "layout-10",
+        number: "10",
+        arabicRef: "Slide 6 Flow Process",
+        content: {
+          stage1: "Stage 01: Request (Customer taps Pizza button)",
+          stage2: "Stage 02: Processing (Server validates kitchen ticket)",
+          stage3: "Stage 03: Delivery (Browser renders receipt & delivery rider)"
+        }
+      },
+      {
+        id: 11,
+        title: "Stakeholder Ecosystem",
+        subtitle: "Entities Powering the Platform",
+        layout: "layout-11",
+        number: "11",
+        arabicRef: "Ecosystem View",
+        content: {
+          roles: [
+            { title: "The Hungry Diner", role: "Client App User", icon: "user" },
+            { title: "The Kitchen Chef", role: "Server Processor", icon: "chef-hat" },
+            { title: "The Courier", role: "Network Protocol (HTTP)", icon: "bike" },
+            { title: "The Browser", role: "DOM Display Engine", icon: "monitor" }
+          ]
+        }
+      },
+      {
+        id: 12,
+        title: "Executive Summary",
+        subtitle: "What Have We Learned Today?",
+        layout: "layout-12",
+        number: "12",
+        arabicRef: "Slide 7 — ملخص الجلسة",
+        content: {
+          quote: "These are the foundational pillars of how the World Wide Web breathes and operates!",
+          bullets: [
+            "A Client initiates a request.",
+            "A Server processes and responds.",
+            "HTML builds the immutable structure.",
+            "CSS styles colors and layouts.",
+            "JavaScript handles interactivity.",
+            "The Browser transforms code into a living web experience."
+          ]
+        }
+      }
+    ];
+
+    /* ========================================================
+       4. QUIZ ENGINE LOGIC & TIMERS
+       ======================================================== */
+    let currentQIndex = 0;
+    let score = 0;
+    let streak = 0;
+    let maxStreak = 0;
+    let timerSeconds = 20;
+    let timerInterval = null;
+    let hintUsed = false;
+    let answeredCurrent = false;
+
+    function initQuiz() {
+      currentQIndex = 0;
+      score = 0;
+      streak = 0;
+      maxStreak = 0;
+      updateScoreboard();
+      renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+      answeredCurrent = false;
+      hintUsed = false;
+      clearInterval(timerInterval);
+
+      const q = quizQuestions[currentQIndex];
+
+      // Update counters
+      document.getElementById('quiz-progress-text').innerText = `${currentQIndex + 1}/${quizQuestions.length}`;
+      document.getElementById('quiz-concept-tag').innerText = q.concept;
+      document.getElementById('analogy-badge').innerText = q.badge;
+
+      // Update Progress Bar
+      const percent = ((currentQIndex + 1) / quizQuestions.length) * 100;
+      document.getElementById('quiz-linear-bar').style.width = `${percent}%`;
+
+      // Set text
+      document.getElementById('question-text').innerText = q.question;
+
+      // Code snippet check
+      const codeBox = document.getElementById('code-snippet-box');
+      if (q.code) {
+        codeBox.classList.remove('hidden');
+        codeBox.querySelector('code').innerText = q.code;
+      } else {
+        codeBox.classList.add('hidden');
+      }
+
+      // Reset Hint
+      const hintBox = document.getElementById('hint-box');
+      hintBox.classList.add('hidden');
+      const hintBtn = document.getElementById('hint-btn');
+      hintBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+      hintBtn.disabled = false;
+      document.getElementById('hint-btn-label').innerText = 'Need a Hint? (-10 pts)';
+
+      // Hide feedback
+      const drawer = document.getElementById('feedback-drawer');
+      drawer.classList.add('hidden');
+
+      // Populate Options
+      const optionsContainer = document.getElementById('options-container');
+      optionsContainer.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = "text-left p-4 rounded-2xl glass-panel border border-brand-lavender/25 hover:border-brand-cyan hover:bg-brand-darkPurple/80 transition-all flex items-start gap-3 group relative overflow-hidden";
+        btn.onclick = () => selectOption(idx);
+        
+        btn.innerHTML = `
+          <div class="w-7 h-7 rounded-lg bg-brand-darkPurple border border-brand-lavender/30 flex items-center justify-center font-mono text-xs text-brand-lavender group-hover:text-brand-cyan group-hover:border-brand-cyan transition-colors flex-shrink-0 mt-0.5">
+            ${String.fromCharCode(65 + idx)}
+          </div>
+          <div class="flex-1">
+            <span class="text-sm font-medium text-brand-offwhite group-hover:text-white transition-colors">${opt.text}</span>
+          </div>
+        `;
+        optionsContainer.appendChild(btn);
+      });
+
+      // Start Question Timer
+      startTimer(20);
+      lucide.createIcons();
+    }
+
+    function startTimer(seconds) {
+      timerSeconds = seconds;
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        timerSeconds--;
+        updateTimerUI();
+        if (timerSeconds <= 5 && timerSeconds > 0) {
+          playSound('tick');
+        }
+        if (timerSeconds <= 0) {
+          clearInterval(timerInterval);
+          handleTimeOut();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const num = document.getElementById('timer-number');
+      const circle = document.getElementById('timer-circle');
+      num.innerText = timerSeconds < 10 ? `0${timerSeconds}` : timerSeconds;
+
+      const percentage = (timerSeconds / 20) * 100;
+      circle.style.strokeDasharray = `${percentage}, 100`;
+
+      if (timerSeconds <= 5) {
+        circle.setAttribute('class', 'text-brand-pink stroke-current transition-all duration-1000');
+        num.setAttribute('class', 'absolute font-mono font-bold text-sm text-brand-pink animate-ping');
+      } else {
+        circle.setAttribute('class', 'text-brand-cyan stroke-current transition-all duration-1000');
+        num.setAttribute('class', 'absolute font-mono font-bold text-sm text-brand-cyan');
+      }
+    }
+
+    function revealHint() {
+      if (hintUsed || answeredCurrent) return;
+      hintUsed = true;
+      playSound('hint');
+      
+      const q = quizQuestions[currentQIndex];
+      const hintBox = document.getElementById('hint-box');
+      const hintText = document.getElementById('hint-text');
+      const hintBtn = document.getElementById('hint-btn');
+
+      hintText.innerText = q.hint;
+      hintBox.classList.remove('hidden');
+
+      // Deduct minor penalty
+      score = Math.max(0, score - 10);
+      updateScoreboard();
+
+      hintBtn.classList.add('opacity-40', 'cursor-not-allowed');
+      hintBtn.disabled = true;
+      document.getElementById('hint-btn-label').innerText = 'Hint Used (-10)';
+      lucide.createIcons();
+    }
+
+    function selectOption(selectedIndex) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+      clearInterval(timerInterval);
+
+      const q = quizQuestions[currentQIndex];
+      const selectedOpt = q.options[selectedIndex];
+      const isCorrect = selectedOpt.correct;
+      const optionButtons = document.getElementById('options-container').children;
+
+      // Colorize options
+      for (let i = 0; i < optionButtons.length; i++) {
+        const btn = optionButtons[i];
+        btn.disabled = true;
+        btn.classList.add('cursor-default');
+
+        if (q.options[i].correct) {
+          btn.classList.add('bg-emerald-950/50', 'border-emerald-500', 'shadow-[0_0_15px_rgba(16,185,129,0.3)]');
+        } else if (i === selectedIndex && !isCorrect) {
+          btn.classList.add('bg-rose-950/50', 'border-rose-500', 'shadow-[0_0_15px_rgba(244,63,94,0.3)]');
+        } else {
+          btn.classList.add('opacity-40');
+        }
+      }
+
+      // Handle Positive vs Negative Feedback
+      const drawer = document.getElementById('feedback-drawer');
+      const icon = document.getElementById('feedback-icon');
+      const title = document.getElementById('feedback-title');
+      const exp = document.getElementById('feedback-explanation');
+
+      if (isCorrect) {
+        streak++;
+        if (streak > maxStreak) maxStreak = streak;
+        const timeBonus = timerSeconds * 5;
+        const streakBonus = streak * 15;
+        const earned = 100 + timeBonus + streakBonus;
+        score += earned;
+
+        playSound(streak >= 3 ? 'streak' : 'correct');
+
+        icon.className = "w-6 h-6 rounded-full bg-emerald-500 text-black flex items-center justify-center font-bold text-xs";
+        icon.innerHTML = "✓";
+        title.className = "font-display font-bold text-base text-emerald-400";
+        title.innerText = `Spot On! +${earned} Points (Streak: x${streak})`;
+        exp.innerText = q.feedbackPositive;
+      } else {
+        streak = 0; // Streak reset (constructive negative reinforcement)
+        playSound('wrong');
+
+        icon.className = "w-6 h-6 rounded-full bg-rose-500 text-white flex items-center justify-center font-bold text-xs";
+        icon.innerHTML = "✕";
+        title.className = "font-display font-bold text-base text-rose-400";
+        title.innerText = "Constructive Check: Let's Re-align";
+        exp.innerText = `${q.feedbackNegative} (Note: ${selectedOpt.note})`;
+      }
+
+      updateScoreboard();
+      drawer.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function handleTimeOut() {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+      streak = 0;
+      playSound('wrong');
+
+      const q = quizQuestions[currentQIndex];
+      const optionButtons = document.getElementById('options-container').children;
+
+      for (let i = 0; i < optionButtons.length; i++) {
+        const btn = optionButtons[i];
+        btn.disabled = true;
+        if (q.options[i].correct) {
+          btn.classList.add('bg-emerald-950/50', 'border-emerald-500');
+        } else {
+          btn.classList.add('opacity-40');
+        }
+      }
+
+      const drawer = document.getElementById('feedback-drawer');
+      const icon = document.getElementById('feedback-icon');
+      const title = document.getElementById('feedback-title');
+      const exp = document.getElementById('feedback-explanation');
+
+      icon.className = "w-6 h-6 rounded-full bg-amber-500 text-black flex items-center justify-center font-bold text-xs";
+      icon.innerHTML = "!";
+      title.className = "font-display font-bold text-base text-amber-400";
+      title.innerText = "Time Expired on this Order!";
+      exp.innerText = `In web systems, requests time out if unhandled. ${q.feedbackNegative}`;
+
+      updateScoreboard();
+      drawer.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function updateScoreboard() {
+      document.getElementById('quiz-score').innerText = score.toString().padStart(3, '0');
+      document.getElementById('quiz-streak').innerText = `x${streak}`;
+    }
+
+    function nextQuestion() {
+      if (currentQIndex < quizQuestions.length - 1) {
+        currentQIndex++;
+        renderCurrentQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      clearInterval(timerInterval);
+      document.getElementById('view-quiz').classList.add('hidden');
+      document.getElementById('view-result').classList.remove('hidden');
+
+      document.getElementById('final-score-val').innerText = score;
+      document.getElementById('final-streak-val').innerText = `x${maxStreak}`;
+      
+      const accuracy = Math.round((score / (quizQuestions.length * 150)) * 100);
+      document.getElementById('final-accuracy-val').innerText = `${Math.min(100, Math.max(30, accuracy))}%`;
+
+      playSound('streak');
+      lucide.createIcons();
+    }
+
+    function restartQuiz() {
+      document.getElementById('view-result').classList.add('hidden');
+      document.getElementById('view-quiz').classList.remove('hidden');
+      initQuiz();
+    }
+
+    /* ========================================================
+       5. 16:9 PRESENTATION DECK RENDERER & SLIDE DESIGNS
+       ======================================================== */
+    let currentSlideIdx = 0;
+
+    function renderSlide(index) {
+      currentSlideIdx = index;
+      const slide = presentationSlides[index];
+      const target = document.getElementById('slide-content-area');
+      document.getElementById('slide-indicator').innerText = `Slide ${String(index + 1).padStart(2, '0')} / 12`;
+      document.getElementById('slide-num-footer').innerText = `${String(index + 1).padStart(2, '0')} / 12`;
+
+      // Update thumbnail indicators
+      updateSlidePills();
+
+      let innerHTML = '';
+
+      switch (slide.layout) {
+        case 'layout-1': // Slide 1: Oversized lavender number on left, vertical divider, title & points on right
+          innerHTML = `
+            <div class="h-full flex flex-col md:flex-row items-center gap-8 md:gap-12 py-2">
+              <div class="flex items-center gap-6">
+                <span class="text-7xl md:text-9xl font-black font-display text-brand-lavender tracking-tighter opacity-90 drop-shadow-[0_0_20px_rgba(185,139,239,0.35)]">${slide.number}</span>
+                <div class="hidden md:block h-48 luminous-line-vertical"></div>
+              </div>
+              <div class="flex-1 space-y-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-darkPurple/80 border border-brand-cyan/30 text-xs font-mono text-brand-cyan">
+                  <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+                  <span>${slide.arabicRef}</span>
+                </div>
+                <h2 class="text-2xl md:text-4xl font-extrabold font-display text-white tracking-tight">${slide.subtitle}</h2>
+                <ul class="space-y-2.5 pt-2">
+                  ${slide.content.points.map(pt => `
+                    <li class="flex items-start gap-3 text-xs md:text-sm text-brand-offwhite/90">
+                      <span class="w-2 h-2 rounded-full bg-brand-cyan mt-1.5 flex-shrink-0 shadow-glow-cyan"></span>
+                      <span>${pt}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+            </div>
+          `;
+          break;
+
+        case 'layout-2': // Slide 2: Main concept on left, geometric collage on right
+          innerHTML = `
+            <div class="h-full grid grid-cols-1 md:grid-cols-12 gap-8 items-center py-2">
+              <div class="md:col-span-6 space-y-4">
+                <div class="text-xs font-mono uppercase tracking-widest text-brand-pink">${slide.title}</div>
+                <h2 class="text-2xl md:text-4xl font-extrabold font-display text-white leading-tight">${slide.subtitle}</h2>
+                <div class="space-y-3 pt-2">
+                  <div class="p-3.5 rounded-xl bg-brand-darkPurple/60 border border-brand-lavender/20 text-xs md:text-sm text-brand-offwhite">
+                    <strong class="text-brand-lavender">1.</strong> ${slide.content.step1}
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-brand-darkPurple/60 border border-brand-lavender/20 text-xs md:text-sm text-brand-offwhite">
+                    <strong class="text-brand-cyan">2.</strong> ${slide.content.step2}
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-brand-darkPurple/60 border border-brand-lavender/20 text-xs md:text-sm text-brand-offwhite">
+                    <strong class="text-brand-pink">3.</strong> ${slide.content.step3}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Geometric Diagram Collage on Right -->
+              <div class="md:col-span-6 flex justify-center items-center relative">
+                <div class="relative w-64 h-64 md:w-80 md:h-80 flex items-center justify-center">
+                  <!-- Diamond Mask Frame -->
+                  <div class="absolute inset-4 rotate-45 border-2 border-dashed border-brand-lavender/30 rounded-3xl"></div>
+                  <div class="absolute inset-8 rotate-12 bg-gradient-to-tr from-brand-lavender/20 to-brand-cyan/20 rounded-2xl backdrop-blur-sm border border-brand-cyan/40"></div>
+                  
+                  <div class="relative z-10 text-center space-y-3 p-6 glass-panel rounded-2xl border border-brand-lavender/40 shadow-glow-lavender">
+                    <i data-lucide="smartphone" class="w-10 h-10 mx-auto text-brand-cyan"></i>
+                    <div class="text-sm font-bold font-display text-white">Food Delivery App</div>
+                    <div class="text-xs font-mono text-brand-offwhite/60">Customer ➔ Cloud ➔ Kitchen</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+
+        case 'layout-3': // Slide 3: Split-screen portrait over cyan-pink gradient on left, explanation on right
+          innerHTML = `
+            <div class="h-full grid grid-cols-1 md:grid-cols-12 gap-8 items-center py-2">
+              <div class="md:col-span-5 relative rounded-2xl overflow-hidden p-6 bg-gradient-to-br from-brand-cyan/20 via-brand-darkPurple to-brand-pink/20 border border-brand-cyan/30 flex flex-col justify-between h-full">
+                <span class="text-xs font-mono uppercase tracking-widest text-brand-cyan">Architecture Model</span>
+                <div class="my-auto text-center space-y-4">
+                  <div class="w-20 h-20 mx-auto rounded-2xl bg-brand-darkPurple border border-brand-lavender/40 flex items-center justify-center text-brand-lavender shadow-glow-lavender">
+                    <i data-lucide="server" class="w-10 h-10"></i>
+                  </div>
+                  <div class="font-display font-extrabold text-white text-lg">Client &bull; Server</div>
+                  <div class="inline-block px-3 py-1 rounded-full bg-brand-cyan/20 text-brand-cyan text-xs font-mono border border-brand-cyan/40">
+                    ${slide.content.formula}
+                  </div>
+                </div>
+                <div class="text-[10px] font-mono text-brand-offwhite/40 text-center">HTTP 1.1 / 2.0 PROTOCOL FLOW</div>
+              </div>
+
+              <div class="md:col-span-7 space-y-5">
+                <div>
+                  <div class="text-xs font-mono uppercase tracking-widest text-brand-lavender">${slide.title}</div>
+                  <h2 class="text-2xl md:text-3xl font-extrabold font-display text-white mt-1">${slide.subtitle}</h2>
+                </div>
+
+                <div class="space-y-4">
+                  <div class="p-4 rounded-2xl glass-panel border-l-4 border-l-brand-cyan">
+                    <div class="font-bold text-sm text-brand-cyan flex items-center gap-2">
+                      <i data-lucide="user" class="w-4 h-4"></i>
+                      <span>${slide.content.left}</span>
+                    </div>
+                    <p class="text-xs text-brand-offwhite/80 mt-1">${slide.content.leftSub}</p>
+                  </div>
+
+                  <div class="p-4 rounded-2xl glass-panel border-l-4 border-l-brand-lavender">
+                    <div class="font-bold text-sm text-brand-lavender flex items-center gap-2">
+                      <i data-lucide="hard-drive" class="w-4 h-4"></i>
+                      <span>${slide.content.right}</span>
+                    </div>
+                    <p class="text-xs text-brand-offwhite/80 mt-1">${slide.content.rightSub}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+
+        case 'layout-4': // Slide 4: Glowing multicolor insight blocks
+          innerHTML = `
+            <div class="h-full flex flex-col justify-between py-2">
+              <div>
+                <div class="text-xs font-mono uppercase tracking-widest text-brand-cyan">${slide.title}</div>
+                <h2 class="text-2xl md:text-4xl font-extrabold font-display text-white mt-1">${slide.subtitle}</h2>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-auto">
+                <div class="p-5 rounded-2xl glass-panel border border-brand-cyan/40 shadow-glow-cyan space-y-3">
+                  <div class="w-8 h-8 rounded-lg bg-brand-cyan/20 text-brand-cyan flex items-center justify-center font-bold">
+                    <i data-lucide="layers" class="w-4 h-4"></i>
+                  </div>
+                  <h3 class="font-display font-bold text-base text-white">HTML</h3>
+                  <div class="text-xs text-brand-cyan font-mono uppercase">Structure / Skeleton</div>
+                  <p class="text-xs text-brand-offwhite/80 leading-relaxed">${slide.content.html}</p>
+                </div>
+
+                <div class="p-5 rounded-2xl glass-panel border border-brand-lavender/40 shadow-glow-lavender space-y-3">
+                  <div class="w-8 h-8 rounded-lg bg-brand-lavender/20 text-brand-lavender flex items-center justify-center font-bold">
+                    <i data-lucide="palette" class="w-4 h-4"></i>
+                  </div>
+                  <h3 class="font-display font-bold text-base text-white">CSS</h3>
+                  <div class="text-xs text-brand-lavender font-mono uppercase">Style &amp; Aesthetics</div>
+                  <p class="text-xs text-brand-offwhite/80 leading-relaxed">${slide.content.css}</p>
+                </div>
+
+                <div class="p-5 rounded-2xl glass-panel border border-brand-pink/40 shadow-glow-pink space-y-3">
+                  <div class="w-8 h-8 rounded-lg bg-brand-pink/20 text-brand-pink flex items-center justify-center font-bold">
+                    <i data-lucide="zap" class="w-4 h-4"></i>
+                  </div>
+                  <h3 class="font-display font-bold text-base text-white">JavaScript</h3>
+                  <div class="text-xs text-brand-pink font-mono uppercase">Interactivity / Logic</div>
+                  <p class="text-xs text-brand-offwhite/80 leading-relaxed">${slide.content.js}</p>
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+
+        case 'layout-5': // Slide 5: Code Dissection & Smartphone Mockup
+          innerHTML = `
+            <div class="h-full grid grid-cols-1 md:grid-cols-12 gap-8 items-center py-2">
+              <div class="md:col-span-6 space-y-4">
+                <span class="text-xs font-mono uppercase tracking-widest text-brand-lavender">${slide.title}</span>
+                <h2 class="text-2xl md:text-3xl font-extrabold font-display text-white">${slide.subtitle}</h2>
+                <div class="p-4 rounded-2xl bg-black/50 border border-brand-lavender/30 font-mono text-xs md:text-sm text-brand-cyan overflow-x-auto shadow-inner">
+                  <pre><code>${slide.content.code}</code></pre>
+                </div>
+                <div class="space-y-2 text-xs text-brand-offwhite/80">
+                  <div class="flex items-center gap-2"><span class="text-brand-lavender font-mono font-bold">&lt;h1&gt;</span> ➔ ${slide.content.h1Desc}</div>
+                  <div class="flex items-center gap-2"><span class="text-brand-cyan font-mono font-bold">&lt;p&gt;</span> ➔ ${slide.content.pDesc}</div>
+                  <div class="flex items-center gap-2"><span class="text-brand-pink font-mono font-bold">&lt;button&gt;</span> ➔ ${slide.content.btnDesc}</div>
+                </div>
+              </div>
+
+              <div class="md:col-span-6 flex justify-center">
+                <!-- Smartphone Mockup Preview -->
+                <div class="w-56 rounded-3xl border-4 border-brand-darkPurple bg-brand-bg p-4 shadow-2xl relative">
+                  <div class="w-16 h-1 rounded-full bg-brand-lavender/30 mx-auto mb-4"></div>
+                  <div class="space-y-3">
+                    <div class="h-24 rounded-xl bg-gradient-to-tr from-brand-pink/30 to-brand-lavender/20 flex items-center justify-center text-xs font-mono text-brand-offwhite">
+                      🍕 Pizza Cover Photo
+                    </div>
+                    <div class="text-sm font-bold text-white">Pizza Restaurant</div>
+                    <div class="text-xs text-brand-offwhite/70">Margherita Pizza - $10</div>
+                    <button class="w-full py-2 rounded-xl bg-brand-cyan text-brand-bg font-bold text-xs uppercase tracking-wider shadow-glow-cyan">
+                      Order Now
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+
+        case 'layout-6': // Slide 6: HTML Structure
+          innerHTML = `
+            <div class="h-full flex flex-col justify-between py-2">
+              <div>
+                <span class="text-xs font-mono uppercase tracking-widest text-brand-cyan">${slide.title}</span>
+                <h2 class="text-2xl md:text-3xl font-extrabold font-display text-white mt-1">${slide.subtitle}</h2>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-auto items-center">
+                <div class="p-4 rounded-2xl bg-black/60 border border-brand-cyan/30 font-mono text-xs text-brand-offwhite leading-relaxed">
+                  <span class="text-brand-pink">&lt;!DOCTYPE html&gt;</span><br>
+                  <span class="text-brand-lavender">&lt;html&gt;</span><br>
+                  &nbsp;&nbsp;<span class="text-brand-cyan">&lt;head&gt;</span><br>
+                  &nbsp;&nbsp;&nbsp;&nbsp;&lt;title&gt;Food Menu&lt;/title&gt;<br>
+                  &nbsp;&nbsp;<span class="text-brand-cyan">&lt;/head&gt;</span><br>
+                  &nbsp;&nbsp;<span class="text-brand-lavender">&lt;body&gt;</span><br>
+                  &nbsp;&nbsp;&nbsp;&nbsp;&lt;h1&gt;Our Menu&lt;/h1&gt;<br>
+                  &nbsp;&nbsp;&nbsp;&nbsp;&lt;p&gt;Choose your favorite meal.&lt;/p&gt;<br>
+                  &nbsp;&nbsp;<span class="text-brand-lavender">&lt;/body&gt;</span><br>
+                  <span class="text-brand-lavender">&lt;/html&gt;</span>
+                </div>
+
+                <div class="space-y-3">
+                  <div class="p-3 rounded-xl glass-panel border border-brand-pink/30 text-xs">
+                    <strong class="text-brand-pink font-mono">&lt;!DOCTYPE html&gt;</strong>: Declares standards mode.
+                  </div>
+                  <div class="p-3 rounded-xl glass-panel border border-brand-lavender/30 text-xs">
+                    <strong class="text-brand-lavender font-mono">&lt;html&gt;</strong>: Wraps everything on the page.
+                  </div>
+                  <div class="p-3 rounded-xl glass-panel border border-brand-cyan/30 text-xs">
+                    <strong class="text-brand-cyan font-mono">&lt;head&gt;</strong>: Engine room metadata and page title.
+                  </div>
+                  <div class="p-3 rounded-xl glass-panel border border-emerald-400/30 text-xs">
+                    <strong class="text-emerald-400 font-mono">&lt;body&gt;</strong>: Everything visible on the customer screen!
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+
+        case 'layout-7': // Slide 7: KPI Slide with 3 Luminous Circular Indicators
+          innerHTML = `
+            <div class="h-full flex flex-col justify-between py-2 text-center">
+              <div>
+                <span class="text-xs font-mono uppercase tracking-widest text-brand-pink">${slide.title}</span>
+                <h2 class="text-2xl md:text-4xl font-extrabold font-display text-white mt-1">${slide.subtitle}</h2>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-auto max-w-4xl mx-auto w-full">
+                <div class="p-6 rounded-2xl glass-panel border border-brand-cyan/40 shadow-glow-cyan flex flex-col items-center">
+                  <div class="w-24 h-24 rounded-full border-4 border-brand-cyan flex items-center justify-center font-display font-black text-2xl text-white mb-3">
+                    ${slide.content.kpi1.value}
+                  </div>
+                  <div class="text-sm font-bold text-brand-cyan font-display">${slide.content.kpi1.label}</div>
+                  <div class="text-xs text-brand-offwhite/60 mt-1">${slide.content.kpi1.note}</div>
+                </div>
+
+                <div class="p-6 rounded-2xl glass-panel border border-brand-lavender/40 shadow-glow-lavender flex flex-col items-center">
+                  <div class="w-24 h-24 rounded-full border-4 border-brand-lavender flex items-center justify-center font-display font-black text-2xl text-white mb-3">
+                    ${slide.content.kpi2.value}
+                  </div>
+                  <div class="text-sm font-bold text-brand-lavender font-display">${slide.content.kpi2.label}</div>
+                  <div class="text-xs text-brand-offwhite/60 mt-1">${slide.content.kpi2.note}</div>
+                </div>
+
+                <div class="p-6 rounded-2xl glass-panel border border-brand-pink/40 shadow-glow-pink flex flex-col items-center">
+                  <div class="w-24 h-24 rounded-full border-4 border-brand-pink flex items-center justify-center font-display font-black text-2xl text-white mb-3">
+                    ${slide.content.kpi3.value}
+                  </div>
+                  <div class="text-sm font-bold text-brand-pink font-display">${slide.content.kpi3.label}</div>
+                  <div class="text-xs text-brand-offwhite/60 mt-1">${slide.content.kpi3.note}</div>
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+
+        case 'layout-8': // Slide 8: Browser Rendering Pipeline (DOM Tree)
+          innerHTML = `
+            <div class="h-full flex flex-col justify-between py-2">
+              <div>
+                <span class="text-xs font-mono uppercase tracking-widest text-brand-cyan">${slide.title}</span>
+                <h2 class="text-2xl md:text-3xl font-extrabold font-display text-white mt-1">${slide.subtitle}</h2>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center my-auto">
+                <div class="md:col-span-7 space-y-2.5">
+                  ${slide.content.steps.map(step => `
+                    <div class="p-3 rounded-xl glass-panel border border-brand-lavender/25 text-xs text-brand-offwhite flex items-center gap-3">
+                      <div class="w-2 h-2 rounded-full bg-brand-cyan shadow-glow-cyan flex-shrink-0"></div>
+                      <span>${step}</span>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <div class="md:col-span-5 flex flex-col items-center justify-center p-6 rounded-2xl bg-brand-darkPurple/80 border border-brand-lavender/30">
+                  <div class="text-xs font-mono text-brand-lavender uppercase mb-3">DOM Tree Representation</div>
+                  <div class="text-center space-y-2 font-mono text-xs">
+                    <div class="px-3 py-1 rounded bg-brand-cyan/20 border border-brand-cyan text-brand-cyan">&lt;html&gt;</div>
+                    <div class="text-brand-offwhite/40">↓</div>
+                    <div class="px-3 py-1 rounded bg-brand-lavender/20 border border-brand-lavender text-brand-lavender">&lt;body&gt;</div>
+                    <div class="text-brand-offwhite/40">↓</div>
+                    <div class="flex gap-2">
+                      <span class="px-2 py-0.5 rounded bg-brand-pink/20 border border-brand-pink text-brand-pink text-[10px]">&lt;h1&gt;</span>
+                      <span class="px-2 py-0.5 rounded bg-brand-pink/20 border border-brand-pink text-brand-pink text-[10px]">&lt;p&gt;</span>
+                      <span class="px-2 py-0.5 rounded bg-brand-pink/20 border border-brand-pink text-brand-pink text-[10px]">&lt;button&gt;</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+
+        case 'layout-9': // Slide 9: Comparison Slide
+          innerHTML = `
+            <div class="h-full flex flex-col justify-between py-2">
+              <div>
+                <span class="text-xs font-mono uppercase tracking-widest text-brand-lavender">${slide.title}</span>
+                <h2 class="text-2xl md:text-3xl font-extrabold font-display text-white mt-1">${slide.subtitle}</h2>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-auto">
+                <div class="p-6 rounded-2xl glass-panel border border-brand-cyan/40 space-y-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-brand-cyan/20 text-brand-cyan flex items-center justify-center">
+                      <i data-lucide="smartphone" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                      <h3 class="font-display font-bold text-white text-base">Client Side</h3>
+                      <span class="text-[10px] font-mono text-brand-cyan">USER INTERFACE &bull; FRONTEND</span>
+                    </div>
+                  </div>
+                  <p class="text-xs text-brand-offwhite/80 leading-relaxed">${slide.content.clientCol}</p>
+                </div>
+
+                <div class="p-6 rounded-2xl glass-panel border border-brand-pink/40 space-y-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-brand-pink/20 text-brand-pink flex items-center justify-center">
+                      <i data-lucide="database" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                      <h3 class="font-display font-bold text-white text-base">Server Side</h3>
+                      <span class="text-[10px] font-mono text-brand-pink">BACKEND &bull; DATA STORAGE</span>
+                    </div>
+                  </div>
+                  <p class="text-xs text-brand-offwhite/80 leading-relaxed">${slide.content.serverCol}</p>
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+
+        case 'layout-10': // Slide 10: Curved Luminous Timeline / 3-Stage Process
+          innerHTML = `
+            <div class="h-full flex flex-col justify-between py-2">
+              <div>
+                <span class="text-xs font-mono uppercase tracking-widest text-brand-cyan">${slide.title}</span>
+                <h2 class="text-2xl md:text-3xl font-extrabold font-display text-white mt-1">${slide.subtitle}</h2>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-auto relative">
+                <div class="p-5 rounded-2xl glass-panel border border-brand-cyan/40 space-y-2">
+                  <span class="text-3xl font-black font-display text-brand-cyan">01</span>
+                  <div class="font-bold text-sm text-white">Stage 1: Request</div>
+                  <p class="text-xs text-brand-offwhite/70">${slide.content.stage1}</p>
+                </div>
+
+                <div class="p-5 rounded-2xl glass-panel border border-brand-lavender/40 space-y-2">
+                  <span class="text-3xl font-black font-display text-brand-lavender">02</span>
+                  <div class="font-bold text-sm text-white">Stage 2: Validation</div>
+                  <p class="text-xs text-brand-offwhite/70">${slide.content.stage2}</p>
+                </div>
+
+                <div class="p-5 rounded-2xl glass-panel border border-brand-pink/40 space-y-2">
+                  <span class="text-3xl font-black font-display text-brand-pink">03</span>
+                  <div class="font-bold text-sm text-white">Stage 3: Screen Paint</div>
+                  <p class="text-xs text-brand-offwhite/70">${slide.content.stage3}</p>
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+
+        case 'layout-11': // Slide 11: Stakeholders / Ecosystem
+          innerHTML = `
+            <div class="h-full flex flex-col justify-between py-2">
+              <div>
+                <span class="text-xs font-mono uppercase tracking-widest text-brand-pink">${slide.title}</span>
+                <h2 class="text-2xl md:text-3xl font-extrabold font-display text-white mt-1">${slide.subtitle}</h2>
+              </div>
+
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-4 my-auto">
+                ${slide.content.roles.map(r => `
+                  <div class="p-4 rounded-2xl glass-panel border border-brand-lavender/30 text-center flex flex-col items-center">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-darkPurple border border-brand-lavender/40 flex items-center justify-center text-brand-cyan mb-3 shadow-glow-cyan">
+                      <i data-lucide="${r.icon}" class="w-6 h-6"></i>
+                    </div>
+                    <div class="text-sm font-bold font-display text-white">${r.title}</div>
+                    <div class="text-[11px] font-mono text-brand-lavender mt-1">${r.role}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          break;
+
+        case 'layout-12': // Slide 12: Closing Summary
+          innerHTML = `
+            <div class="h-full flex flex-col justify-between py-2">
+              <div>
+                <span class="text-xs font-mono uppercase tracking-widest text-brand-cyan">${slide.title}</span>
+                <h2 class="text-2xl md:text-4xl font-extrabold font-display text-white mt-1">${slide.subtitle}</h2>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center my-auto">
+                <div class="md:col-span-7 space-y-2">
+                  ${slide.content.bullets.map(b => `
+                    <div class="flex items-center gap-3 text-xs md:text-sm text-brand-offwhite/90">
+                      <span class="w-1.5 h-1.5 rounded-full bg-brand-lavender"></span>
+                      <span>${b}</span>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <div class="md:col-span-5 p-6 rounded-2xl glass-panel border border-brand-cyan/40 text-center shadow-glow-cyan space-y-3">
+                  <i data-lucide="award" class="w-8 h-8 mx-auto text-brand-cyan"></i>
+                  <div class="text-sm font-bold font-display text-white">Closing Rule</div>
+                  <blockquote class="text-xs text-brand-offwhite/80 italic">"${slide.content.quote}"</blockquote>
+                  <button onclick="switchView('quiz')" class="mt-2 px-4 py-2 rounded-xl bg-gradient-to-r from-brand-lavender to-brand-cyan text-brand-bg font-bold text-xs uppercase tracking-wider">
+                    Take the Quiz
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+      }
+
+      target.innerHTML = innerHTML;
+      lucide.createIcons();
+    }
+
+    function updateSlidePills() {
+      const container = document.getElementById('slide-pills');
+      container.innerHTML = '';
+      presentationSlides.forEach((s, idx) => {
+        const btn = document.createElement('button');
+        btn.onclick = () => renderSlide(idx);
+        btn.className = `w-7 h-7 rounded-lg text-[10px] font-mono font-bold transition-all ${
+          idx === currentSlideIdx 
+            ? 'bg-brand-lavender text-brand-bg shadow-glow-lavender scale-110' 
+            : 'bg-brand-darkPurple/60 text-brand-offwhite/60 hover:text-white'
+        }`;
+        btn.innerText = idx + 1;
+        container.appendChild(btn);
+      });
+    }
+
+    function nextSlide() {
+      if (currentSlideIdx < presentationSlides.length - 1) {
+        renderSlide(currentSlideIdx + 1);
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlideIdx > 0) {
+        renderSlide(currentSlideIdx - 1);
+      }
+    }
+
+    function toggleDeckFullscreen() {
+      const stage = document.getElementById('deck-stage');
+      if (!document.fullscreenElement) {
+        stage.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    // Keyboard navigation for presentation
+    window.addEventListener('keydown', (e) => {
+      const isSlides = !document.getElementById('view-slides').classList.contains('hidden');
+      if (isSlides) {
+        if (e.key === 'ArrowRight' || e.key === ' ') {
+          nextSlide();
+        } else if (e.key === 'ArrowLeft') {
+          prevSlide();
+        }
+      }
+    });
+
+    /* ========================================================
+       6. VIEW SWITCHER
+       ======================================================== */
+    function switchView(viewName) {
+      const viewQuiz = document.getElementById('view-quiz');
+      const viewResult = document.getElementById('view-result');
+      const viewSlides = document.getElementById('view-slides');
+
+      const btnQuiz = document.getElementById('nav-btn-quiz');
+      const btnSlides = document.getElementById('nav-btn-slides');
+
+      if (viewName === 'quiz') {
+        viewSlides.classList.add('hidden');
+        viewResult.classList.add('hidden');
+        viewQuiz.classList.remove('hidden');
+
+        btnQuiz.className = "px-3.5 py-1.5 rounded-lg font-medium transition-all duration-200 flex items-center gap-1.5 bg-brand-lavender text-brand-bg font-bold shadow-glow-lavender";
+        btnSlides.className = "px-3.5 py-1.5 rounded-lg font-medium transition-all duration-200 flex items-center gap-1.5 text-brand-offwhite/80 hover:text-white hover:bg-brand-darkPurple";
+        
+        if (answeredCurrent && currentQIndex === 0) {
+          initQuiz();
+        }
+      } else {
+        viewQuiz.classList.add('hidden');
+        viewResult.classList.add('hidden');
+        viewSlides.classList.remove('hidden');
+
+        btnSlides.className = "px-3.5 py-1.5 rounded-lg font-medium transition-all duration-200 flex items-center gap-1.5 bg-brand-cyan text-brand-bg font-bold shadow-glow-cyan";
+        btnQuiz.className = "px-3.5 py-1.5 rounded-lg font-medium transition-all duration-200 flex items-center gap-1.5 text-brand-offwhite/80 hover:text-white hover:bg-brand-darkPurple";
+
+        renderSlide(currentSlideIdx);
+      }
+      lucide.createIcons();
+    }
+
+    /* ========================================================
+       7. WINDOW ONLOAD INITIALIZATION
+       ======================================================== */
+    window.onload = function() {
+      initQuiz();
+      renderSlide(0);
+      lucide.createIcons();
+    };
+  </script>
+</body>
+</html>

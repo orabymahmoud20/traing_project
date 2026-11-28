@@ -1,0 +1,2817 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clean the Feed — Cyberbullying Check (Grade 9)</title>
+  <style>
+/* ==========================================================================
+   Clean the Feed — Cyberbullying Check (Grade 9)
+   Bright, Modern, Facebook-Inspired Educational Interface
+   ========================================================================== */
+
+:root {
+  --bg-page: #F3F6FA;
+  --bg-card: #FFFFFF;
+  --primary-blue: #2878E5;
+  --primary-blue-hover: #1B62C4;
+  --light-blue: #E6F1FF;
+  --soft-purple: #EEE9FF;
+  --purple-text: #5B21B6;
+  --soft-teal: #DDF7EF;
+  --teal-text: #0F6E56;
+  --teal-border: #6EE7B7;
+  --light-coral: #FCE8E6;
+  --coral-text: #991B1B;
+  --coral-border: #FCA5A5;
+  --light-amber: #FFF6E5;
+  --amber-text: #92400E;
+  --amber-border: #FCD34D;
+  --text-main: #202938;
+  --text-secondary: #687589;
+  --border-color: #E0E6EF;
+  --shadow-sm: 0 1px 3px rgba(32, 41, 56, 0.06), 0 1px 2px rgba(32, 41, 56, 0.04);
+  --shadow-md: 0 4px 14px rgba(32, 41, 56, 0.07);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text-main);
+  background-color: var(--bg-page);
+  background-image: linear-gradient(180deg, rgba(243, 246, 250, 0.94), rgba(243, 246, 250, 0.97)), url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAH0AyADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7qooorYzCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAQ9KSlPWkoAKKKKaAQnmkoPWimAUUUUCYUHpRSGgQlFFFABQelFIaaF1EooopgwooopoQUUUUwCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigCxRRRWJoFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRQelADaKKKACiiiqAb3ooooAKKKKBMKQ9aWkPWgQlFFFABSHrS02qEgooooBhRRRVCCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAsUUUViaBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUhpaaetABRRRTQBQelFIelMBKKKKACiiigTCmnrTqbQIKKKKAA9KbSnpSVQkFFFFCBhRRRVCCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAsUUUViaBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAU2lPSkoAKKKKaAKQ0tIetMBKKKKACiiigTA9KbTu1NoEFFFFACHrSUp60lUAUUUU0SwooopgFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQBNRRRWJoFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAhpKU0lNCQUUUUxhRRRQSFNp1NoAKKKKaEwooopiG0UUUAFFFFNAFFFFMAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAJqKKKxNAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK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CiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAoooppiaCiiimIKKKKACiiigAooooAKTFLRQA2inUmKAEooooAKKKKACiiincAoooouAUUUUXAKKKKLgFFFFFwCiiilcAooooAKKKKAG0UUVdgCiiiiwBRRRRYAoooosAUUUUWAKKKKLAFGaKKLALmlptFFgHUUmaWkAUUUUAFFFFKwBSg0lFFgHUUgpaQBRRRQAUUUUAFFFFABRRRSsUgoooosAUUUUWAKKKKLAFFFFFgCiiiiwBRRRRYAoooosAUUUUWAKKKKLAFFFFFgCiiiiwBRRRRYAoooosAUUUUWAKKKKLAFFFFFgCiiiiwBRRRQKwUUUUxBRRRQAUUUUAFFFFABRRRQAUYoooATFGKWigBtFOooAbRTqMCgBtFOwKMCgBtFOxRQA2inUUANwaXBpaKAExRilooATApcUUUAR0UUVoSFFFFABRRRQAUUUUAFFFFABRRRQO4UUUUBcKKKKAuFFFFAXFBpabSg1IxaKKKBXCiiigYU4Gm0UAOopAaWpAKKKKACiiigAooooAKKKKB3CiiigLhRRRQFwooooC4UUUUBcKKKKAuFFFFAXCiiigLhRRRQFwooooC4UUUUBcKKKKAuFFFFAXCiiigLhRRRQFwooooC4UUUUBcKKKKAuFFFFAXCiiigQUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAR0U2itCR1FNooAdRTaKAHUU2igB1FNoyaAHUUmaM0ALRSZozQAtFJmjNAC0UmaM0ALRSZozQMcDS02gGlYGh1FJmjNIELRSZozQMWlBpM0UAOopM0ZqbALRSZozRYBaKTNLQAUUUUBYKKKKAsFFFFAWCiiigLBRRRQFgooooCwUUUUBYKKKKAsFFFFAWCiiigLBRRRQFgooooCwUUUUBYKKKKAsFFFFAWCiiigLBRRRQFgooooCwUUUUBYKKKKAsFFFFAWCiiigLBRRRQFgooooCwUUUUBYKKKKAsFFFFAWCiiigLBRRRQFgooooCwUUUUBYKKKKAsFFFFAWIaKbRW1iR2RRkU2iiwDsijIptFADsijIptFADqKbRRYB1FNyaXNKwC0UZopAFFFFABRRRQAUUUUFBTqbQDigB1FFFJgFFFFIAp1NpRQAtFFFABRRRQAU6m0opMaFooopDCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAr0UUVsZhRRRQAUUUUAFFFFABRRRQAUUUUAFLmkooAdmim0oNKwC0UUUgCiiigAooooKFBpabTh0oAKKKKkAooooAcKKaOtOoAKKKKACiiigB1FIKWpKCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAr0UUVsZXCiiigLhRRRQFwooooC4UUUUBcKKKKAuFFFFAXCiiigLig0tNpwpWGFFFFFgCiiiiwBQOtFFIdx1FIKWkwuFFFFIYU6m0ooAWiiigAooooAB1p1NopWHcdRTaKLBcdRTaKLBcdRTaKLBcdRTaKLBcdRTaKLBcdRTaKLBcdRTaKLBcdRTaKLBcdRTaKLBcdRTaKLBcdRTaKLBcdRTaKLBcdRTaKLBcdRTaKLBcdRTaKLBcdRTaKLBcdRTaKLBcdRTaKLBcdRTaKLBcdRTaKLBcdRTaKLBcdRTaKLBcdRTaKLBcdRTaKLBcdRTaKLBcdRTaKLBcdRTaKLBcdRTaKLBcdRTaKLBcdRTaKLBcdRTaKLBcdRTaKLBchooorUyCiiigAooooAKKKKACiiigAooooAKKKKACiiigApRSUUDQ6iiigYUUUUAFFFFSAU6m0ooGLRRRSYIKKKKQx1FA6UUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAENFFFbGYUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAAKdTaUVIxaKKKBBRRRQNBSjrSUDrUlIdRRRQIKKKKChR0paQdaWkwCiiikAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQBDRRRWxmFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUmNDqKB0opCCiiigaCiiikykOHSikFLSEFFFFBQU7tTaUdKTAWiiikAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQBDRRRWxmFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAKDxRmkoqQHZopB1paACiiikykKOtLSDrS0gCiiigdwpR0pKUdKGAtFFFSFwooooGFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQBDRRRWxmFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFSAo60tIOtLQAUUUUmNCjrS0g60tIYUUUUAFKOlJSjpQx9BaKKKkQUUUUFBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAQ0UUVsZhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRUgKOtLSDrS0AFFFFJlCjrS0g60tIAooooAKUdKSndqTGwooopCCiiigoKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigCGiiitjMKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooYBRRRUgKOtLSCloAKKKKTKFHSloopAFFFFAB3p1IKWkxsKKKKQIKKKKBhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAQ0UUVsZhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFJgFFFFIBRS0UUAFA60UUikOooooAKKKKQCjpS0UUgCiiikNBRRRQMKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/9k=");
+  background-size: cover;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  background: var(--primary-blue);
+  color: #FFFFFF;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  z-index: 1000;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 12px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary-blue);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Top Navigation Header & Voice Narration Toolbar
+   ========================================================================== */
+.top-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
+  text-align: left;
+}
+
+.brand-group:hover {
+  background: var(--bg-page);
+}
+
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--primary-blue);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 1.2rem;
+  box-shadow: 0 2px 6px rgba(40, 120, 229, 0.25);
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.brand-subtitle {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  display: block;
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-read-instructions {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--light-blue);
+  color: var(--primary-blue);
+  border: 1px solid #B8D8FF;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.btn-read-instructions:hover {
+  background: #D4E7FF;
+}
+
+.header-progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-page);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.mini-bar {
+  width: 72px;
+  height: 8px;
+  background: #DCE4F0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.mini-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--primary-blue);
+  transition: width 0.3s ease;
+}
+
+/* Audio Bar */
+.audio-bar {
+  background: #F8FAFD;
+  border-top: 1px solid var(--border-color);
+  padding: 6px 20px;
+}
+
+.audio-bar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+
+.audio-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  min-width: 180px;
+  flex: 1;
+}
+
+.audio-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #94A3B8;
+  flex-shrink: 0;
+}
+
+.audio-dot.speaking {
+  background: #10B981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+.voice-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.v-btn {
+  background: #FFFFFF;
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 30px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.v-btn:hover {
+  background: var(--light-blue);
+  border-color: #93C5FD;
+  color: var(--primary-blue);
+}
+
+.v-btn[aria-pressed="true"] {
+  background: var(--light-coral);
+  color: var(--coral-text);
+  border-color: var(--coral-border);
+}
+
+.speed-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+.speed-select {
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 3px 6px;
+  background: #FFFFFF;
+  color: var(--text-main);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.speech-notice {
+  background: var(--light-amber);
+  color: var(--amber-text);
+  border-bottom: 1px solid var(--amber-border);
+  padding: 6px 20px;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Main 3-Column Facebook-Inspired Layout
+   ========================================================================== */
+.app-layout {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 230px minmax(0, 680px) 300px;
+  gap: 22px;
+  align-items: start;
+  justify-content: center;
+}
+
+/* Left Sidebar Navigation */
+.left-nav {
+  position: sticky;
+  top: 112px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 12px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-section-title {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  font-weight: 700;
+  padding: 6px 10px 4px;
+  margin: 0;
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-main);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav-btn:hover {
+  background: var(--bg-page);
+}
+
+.nav-btn[aria-current="page"] {
+  background: var(--light-blue);
+  color: var(--primary-blue);
+  border-color: #BFDBFE;
+  font-weight: 700;
+}
+
+.nav-btn img {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  flex-shrink: 0;
+}
+
+.nav-badge {
+  margin-left: auto;
+  background: var(--bg-page);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+}
+
+.nav-btn[aria-current="page"] .nav-badge {
+  background: var(--primary-blue);
+  color: #FFFFFF;
+  border-color: var(--primary-blue);
+}
+
+/* Central Column */
+.feed-column {
+  min-width: 0;
+  outline: none;
+}
+
+/* Right Sidebar Panel */
+.right-panel {
+  position: sticky;
+  top: 112px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.side-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.side-card h3 {
+  margin: 0 0 10px;
+  font-size: 0.98rem;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stat-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.stat-box {
+  background: var(--bg-page);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  text-align: center;
+}
+
+.stat-num {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--primary-blue);
+  display: block;
+}
+
+.stat-label {
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.jump-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.jump-pill {
+  padding: 6px 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.jump-pill:hover {
+  border-color: var(--primary-blue);
+  background: var(--light-blue);
+}
+
+.jump-pill.done-ok {
+  background: var(--soft-teal);
+  color: var(--teal-text);
+  border-color: var(--teal-border);
+}
+
+.jump-pill.done-retry {
+  background: var(--light-amber);
+  color: var(--amber-text);
+  border-color: var(--amber-border);
+}
+
+.jump-pill.active-pill {
+  box-shadow: 0 0 0 2px var(--primary-blue);
+}
+
+/* ==========================================================================
+   Cards, Banners, Posts & Visual Attachments
+   ========================================================================== */
+.hero-banner {
+  background-color: var(--bg-card);
+  background-image: linear-gradient(135deg, rgba(230, 241, 255, 0.92), rgba(238, 233, 255, 0.92)), url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAFAAyADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7eopM0Zr0jiFopM0ZoAWikzRmgBaKTNGaAFopM0ZoAWikyKXIoGFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAU2lNJQJhRRRQIKKKKaGFFFFMQhpKU9aSgBDSUppKaAKKKKYmN70UUUAwooooEFFFIaAEzRRRVAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAFiiiisSgooooAKKKKACiiigAooooAKKKKACiiigBcmjNJRQFxcilptFA7jqKTNLmgdwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAoopDQAlFFFBIUUUUAFFFFUNhRRRQIaetFKetJQAh60lKetJVAFIaWkPWgBKKKKBMKKKKBBSHrS02mgCiiimAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAWKKKKysXYKKKKLBYKKKKLBYKKKKLBYKKKKLBYKKKKLBYKKKKLBYKKKKLBYKKKKLBYKKKKLBYXNLmm0UWAdRTaKLDHUU2iiwDqKbRRYB1FNoosA6im0UWAdRTaKLAOoptFFgHUU2iiwDqKbRRYB1FNoosA6im0UWAdRTaKLAOoptFFgHUU2iiwDqKbRRYB1FNoosA6im0UWAdTaKKLAFFFFFhWCiiiiwWCjn0oPSm0wHc+lHPpTaKAsFFFIetAWEPWiiiqCwUh60tFAhtFHeigQUUUUBYDTadRVCG0Up6UlA7BRRRQFgooooCwUUUUBYKKKKAsFFFFAWCiiigLBRRRQFgooooCwUUUUBYKKKKAsWKKTNGazLFopM0ZoAWikyaMmgBaKTJoyaAFopM0ZoAWikzRkUALRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAhpKKKACiiigApp606m00AUUUUwCiig9KCRtFFFABRRRTQmFFFFMQhpKD1ooKCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigCaiiisygooooAKKKKACiiigAooooAKKKKACiiigBc0ZFJRQA6im0uaAFooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAbRRRQAUUUUAB6U2nHpTaaAKKKKYMKQ0tIaCRKKKKACiiimhMKKKKYhtFFFBQUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUATUUmaM1Fi7i0UmaM0WC4tFJmjNFguLRSZozRYLi0UmaM0rBcWikyKWgYUUUUAFFFFAC5pabRQA6ikzS0AFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFIetLSHrQAlFFFACGkpTSVSJYU2nU2gAooooEwoooqkCEPWkpT1pKBMKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAkoooqSgooooAKKKKACiiigAooooAKKKKAClzSUUAOzRTaKVh3HUUmaWkMKKKKAFBpabSg0ALRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFNPWnUh60AJRRRQAhpKU0lNCYU2nU09aYgooooEwooopoEIetJSmkpiYUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQA6iiipLCiiigQUUUUAFFFFABRRRQMXJozSUUBYdkUU2igLDqKbS5oCwtFFFAWFzS02ilYY6im0UWAdTuKYDS0gHUU2igdh1FNooCw6im0UBYdRSA0tAWCiiigLBRRRQFgooooCwUUUUBYKKKKAsFFFFAWCiiigLBRRRQFgooooCwUUUUBYKKKKAsFFFFAWCiiigLBRSHpSUBYdRTaKAsOpCOKSigLBRRTT1oEOPSm0UUxWCkPWlpp60wsFFFFAmgooooEIelJSmkqgsFFFFAWCiiigLBRRRQFgooooCwUUUUBYKKKKAsFFFFAWCiiigLBRRRQFgooooCwUUUUBYKKKKAsOoooqRhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFA7hRRRQFwpc0lFAx1FIDS0AFFFFABSg0lFADqKQGlqQCiiigoKKKKACnA02gUAOooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKbTqQ9aAEooooAKKKKACkNLSGhEiUUUVQBSHrS0h6UAJRRRQJhRRRQIKaetOpD1poBKKKKYBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAOoptFKwDqKbRTsA6im0UWAdRTaKLAOoptGTSsA6ikzRmiwC0UUUgCiiigAooooHcKM0UUDHUU2nUAFFFFABSg0lFADqKKKkaCiiigYUUUUAKKWm06gAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigApD0paKAG0UUUAFFFFABRRRQJjaKU9aSqEFFFFADaKU0lABRRRQSFBoooAbRSkUlUAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRTcmigodRTaKAHUU2igB1FNooAdRTcmlzQAtFJmloAKKKKAClBpKKAHUU2nZoAKKKKACiiikwAGnU2lBpDQtFFFAx1FIDS1IBRRRQAUUUUAFFFFADqKQGloAKKKKCgooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKaetOpDQSJRRRQAUUUUAFFFFABSGloPSgBtFFFUA09aKcRTaCWFFFFNAFBGaKKYDaKUikoAKKKKAG0U6kIoASiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAFzS5ptFADqKQGloAKKKKAHCim06gAooooAKKKKkBwopB1paCkFOptKKTELRRRSGFFFFABRRRQAUopKB1oAdRRRQNBRRRQMKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKBMQikp1NoEFFFFABRRRQAUUUUAIaSnU2mgCkIpaKYDaKKKCQoooqgCkIpaKAG0UpFJQAUUUUAIRSYp1FADaKdgUmKAEopcGkwaACiiigAoowaXBoASilxRigBKKXApcCgBtFOooAbg0uDS0UANooooHYKKKKAsFFFFAWCiiigLBRRRQFgooooCwUUUZoCwUoNLRQIKKKKAClBpKKB2HUU2igLDqKaOtOpMLBTh0ptFILDqKbTqBtDqKbRSsCHUU2gdaLDsOooopBYKKKKAsKOlLTaKAsOoptFAx1FNooAdRTaKAHUU2igB1FNooAdRTaKAHUU2igB1FNooAdRTaKAHUU2igB1FNooAdSGkooFYKKKKAsFFFFAWCikNJTsFh1IRSUUWCwUUUUxAabQRiigGgooooFYKKKQincLC0EZptFMLBRRRQFgooooCwUUUUBYKKKKAsFFFFAWCiiigLBRRRQFgooooCwUUUUBYKKKKAsNooooGFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFOptFAmOooooEFFFFA0FFFFAwpR0pKB1oYDqKKKkApR0pKUdaBi0UUUCQUUUUFDu1FIOlLUgFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABTadQRmmgG0UUUwCiiigTQU0jFOooENooxRQMKKKKBBim4p1FO4DaKXFJTAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAbRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAKKWm06gTCiiigEFFFFAwo70UUAOoooqQCgdaKKBodRRRQIKKKKChRS0g60tJgFFFFIAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAQikp1IRTQCUUUUwCiiigTQUhFLRQIbRSkUlAwooooEFFFFACYowaWincBtFOowKLgNopcCjFFwEopcUYp3ASilxRilcBKKXApcCi4DaMU6ii4CYNGKWii4CYoxS0UrgR0UUVQBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFACilpo606gaClFJQOtAx1FFFABRRRUgOooHSigAooooGgpw6U2nDpSYMKKKKQwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAEIpKdQRmncQ2iiimMKKKKCbBRRRQAmKSnUUANopcUmKACiiigAooop3AKKKKLgFFFFFwCiiii4BRRRRcAoooouAUUUUgCiiigCOiiiqJCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACnU2nUDQUDrRQOtAx1FFFABRRRUgOHSikHSloAKKKKBoKcOlNpw6UmDCiiikMKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKQilooFsNopSKSqGFFFFArBRRRQIKKKKADFJilooATBpKdRQA2inUUANop2BRgUANop1FADaKdRQAmDRilooATFGBS0UAGBRRRQBDRRRV2FYKKKKLBYKKKKLBYKKKKLBYKKKKLBYKKKKLBYKKKKLBYKKKKLBYKKKKQWCiiigLBTqbRQNIdQOtIOtLQA6im0UDsOopB1paTCwo6UtNHWnUgsFFFFA0gpw6U2ikIdRTacOlIaCiiigdgooooCwUUUUBYKKKKAsFFFFAWCiiigLBRRRQFgooooCwUUUUBYKKKKAsFFFFAWCiiigLBRRRQFgooooCwUUUUBYKKKKAsFFFFAWCiiigLBRRSYoCwtFNooJsLikoop3GFFFFFwCiiii4rBRRRTCwUUUUBYKKKKAsFFFFAWCiiigLBRRRQFgooooCwUUUUBYKKKKLhYhooorQQUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUMAoooqQCiiigAooooAUdaWkFLQNhRRRQMUdaWkFLSYAOtOpB1paQBRRRQwCiiipAKd2pvenUDQUUUUDCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACkxS0UANop1JigVhKKKKBBRRRQAUUUUAFFFFABRRRTuAUUUUXAKKKKLgFFFFK4BRRRQAUUUUAFFFFAENFFFbEhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRSYBRRRSAKKKKACiiigBw6UUUUAFFFFBQo6UtHaipAUdaWkFLQAUUUUmAUUUUgFFLSCloGgooooGFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAmKMGlooFYbRTqTFAWEopcGkxQIKKKKACiiigAooooAKKKKACiiigAooowaACilwaMUBYSilxRigdj//Z");
+  background-size: cover;
+  border: 1px solid #C7DDFB;
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  background: #FFFFFF;
+  color: var(--primary-blue);
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #BFDBFE;
+  margin-bottom: 8px;
+}
+
+.hero-banner h1 {
+  margin: 4px 0 8px;
+  font-size: 1.75rem;
+  color: var(--text-main);
+}
+
+.hero-banner p {
+  margin: 0 0 14px;
+  color: var(--text-main);
+  max-width: 60ch;
+}
+
+.hero-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn-primary {
+  background: var(--primary-blue);
+  color: #FFFFFF;
+  border: 1px solid var(--primary-blue);
+  border-radius: var(--radius-sm);
+  padding: 10px 18px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.btn-primary:hover {
+  background: var(--primary-blue-hover);
+}
+
+.btn-secondary {
+  background: #FFFFFF;
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--bg-page);
+  border-color: #CBD5E1;
+}
+
+.btn-speak {
+  background: var(--bg-page);
+  color: var(--primary-blue);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-speak:hover {
+  background: var(--light-blue);
+  border-color: #93C5FD;
+}
+
+/* Toolbar above Feed */
+.feed-toolbar {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mode-switch {
+  display: inline-flex;
+  background: var(--bg-page);
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+}
+
+.mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mode-btn.active {
+  background: #FFFFFF;
+  color: var(--primary-blue);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Social Media Post Card */
+.post-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.author-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.avatar-sm {
+  width: 34px;
+  height: 34px;
+  font-size: 0.8rem;
+}
+
+.author-name {
+  font-weight: 700;
+  color: var(--text-main);
+  font-size: 1rem;
+  display: block;
+  line-height: 1.2;
+}
+
+.author-meta {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.topic-pill {
+  background: var(--soft-purple);
+  color: var(--purple-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.post-body-text {
+  font-size: 1.02rem;
+  color: var(--text-main);
+  margin: 0 0 14px;
+}
+
+/* Visual Post Attachment Banner */
+.post-attachment {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--bg-page);
+}
+
+.post-attachment.art {
+  background: linear-gradient(135deg, #EEF2FF, #E0E7FF);
+  border-color: #C7D2FE;
+}
+
+.post-attachment.esports {
+  background: linear-gradient(135deg, #E6F1FF, #DDF7EF);
+  border-color: #BAE6FD;
+}
+
+.post-attachment.poll {
+  background: linear-gradient(135deg, #F5F3FF, #FCE7F3);
+  border-color: #DDD6FE;
+}
+
+.post-attachment.music {
+  background: linear-gradient(135deg, #FFFBEB, #FEF3C7);
+  border-color: #FDE68A;
+}
+
+.post-attachment.science {
+  background: linear-gradient(135deg, #ECFDF5, #E0F2FE);
+  border-color: #A7F3D0;
+}
+
+.att-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.att-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  margin: 0 0 2px;
+}
+
+.att-sub {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Social Controls Bar (Like, Comment, Share) */
+.post-stats-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.post-actions-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 14px;
+}
+
+.social-action-btn {
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  color: var(--text-secondary);
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.social-action-btn:hover {
+  background: var(--bg-page);
+  color: var(--text-main);
+}
+
+.social-action-btn.liked {
+  color: var(--primary-blue);
+  background: var(--light-blue);
+}
+
+/* ==========================================================================
+   Comments & Interactive Learning Evaluation Box
+   ========================================================================== */
+.comments-section-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.comment-card {
+  background: var(--bg-page);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.comment-card.active-focus {
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 3px rgba(40, 120, 229, 0.12);
+}
+
+.comment-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.comment-author-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.comment-num-badge {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.thread-history-box {
+  background: #FFF1F2;
+  border-left: 3px solid #F43F5E;
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  font-size: 0.82rem;
+  color: #881337;
+}
+
+.thread-history-box strong {
+  display: block;
+  margin-bottom: 3px;
+}
+
+.comment-bubble-text {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 0.97rem;
+  color: var(--text-main);
+  margin: 0 0 12px;
+}
+
+/* Evaluation Question & Large Buttons */
+.eval-box {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+
+.eval-question-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.eval-question {
+  font-weight: 800;
+  font-size: 0.96rem;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.eval-buttons-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn-eval {
+  padding: 11px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 800;
+  font-size: 0.92rem;
+  cursor: pointer;
+  border: 2px solid var(--border-color);
+  background: #FFFFFF;
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.15s ease;
+}
+
+.btn-eval.appropriate:hover {
+  background: var(--soft-teal);
+  border-color: #10B981;
+  color: var(--teal-text);
+}
+
+.btn-eval.inappropriate:hover {
+  background: var(--light-coral);
+  border-color: #EF4444;
+  color: var(--coral-text);
+}
+
+.btn-eval.selected-appropriate {
+  background: var(--soft-teal);
+  border-color: #059669;
+  color: var(--teal-text);
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+}
+
+.btn-eval.selected-inappropriate {
+  background: var(--light-coral);
+  border-color: #DC2626;
+  color: var(--coral-text);
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2);
+}
+
+/* Learning Feedback Card (Section 7) */
+.feedback-card {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border-left: 5px solid var(--primary-blue);
+  font-size: 0.92rem;
+}
+
+.feedback-card.fb-respectful {
+  background: var(--soft-teal);
+  border-left-color: #059669;
+  color: #064E3B;
+}
+
+.feedback-card.fb-hurtful {
+  background: var(--light-coral);
+  border-left-color: #DC2626;
+  color: #7F1D1D;
+}
+
+.feedback-card.fb-context {
+  background: var(--light-amber);
+  border-left-color: #D97706;
+  color: #78350F;
+}
+
+.feedback-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.situation-tag {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+/* Explanation & Respectful Rewrite Activity (Section 6) */
+.reflection-panel {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-color);
+}
+
+.reflection-group {
+  margin-bottom: 12px;
+}
+
+.reflection-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.reflection-textarea {
+  width: 100%;
+  min-height: 68px;
+  padding: 9px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: var(--text-main);
+  background: #FAFCFF;
+  resize: vertical;
+}
+
+.reflection-textarea:focus {
+  background: #FFFFFF;
+  border-color: var(--primary-blue);
+}
+
+.reflection-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.saved-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--soft-teal);
+  color: var(--teal-text);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.example-box {
+  margin-top: 8px;
+  background: var(--light-blue);
+  border: 1px solid #BFDBFE;
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  font-size: 0.85rem;
+  color: var(--text-main);
+}
+
+/* ==========================================================================
+   Completion Screen (Section 10) & Safety Tips
+   ========================================================================== */
+.results-banner {
+  background-color: var(--bg-card);
+  background-image: linear-gradient(135deg, rgba(221, 247, 239, 0.9), rgba(230, 241, 255, 0.92)), url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAGQAyADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7moooqjjCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACm5pT0pKTEwooopCCiiigAoooqgCiiigAooooBhRRRQSFFFFJgFFFFIAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAdRRRVGgUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRR2oAQ9aSiipJCiiigAooopoAooopgFFFFABRRRQJhRRRQIKKKKkAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAHUUUVRoFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUhpaaetAmFFFFKwgoooosAUUUUwCiiigAooooAKKKKBMKKKKBBRRRSsAUUUUWAKKKKLAFFFFFgCiiiiwBRRRRYAoooosAUUUUWAKKKKLAFFFFFgCiiiiwBRRRRYB1FJk0ZNM0FopMmjJoAWikyaMmgBaKTJoyaAFopMmjJoAWikyaMmgBaKTJoyaAFopMmjJoAWikyaMmgBaKTJoyaAFopMmjJoAWikyaMmgBaKTJoyaAFopMmjJoAWikyaMmgBaKTJoyaAFopMmjJoAWikyaMmgBaKTJoyaAFopMmjJoAWikyaMmgBaKTJoyaAFopMmjJoAWikyaMmgBaKTJoyaAFopMmjJoAWikyaMmgBaKTJoyaAFopMmjJoAWikyaMmgBabRmigTCiiigLBRRRQFgooooEFFFFABRQelJk0ALRSZNGTQKwtFJk0ZNAWFopMmjJoCwtFJk0ZNAWFopMmjJoCwtFJk0ZNAWFopMmjJoCwtFJk0ZNAWFopMmjJoCwtFJk0ZNAWFopMmjJoCwtFJk0ZNAWFopMmjJoCwtFJk0ZNAWFooop2LCiiiiwBRRRRYAoooosAUUUUWAKKKKLAFFFFFgCiiiiwBRRRRYAoooosAUUUUWAKKKKLAFFFFFgCiiiiwBRRRRYAoooosAUUUUWAKKKKLAFFFFFgCiiiiwBRRRRYAoooosAUUUUWAKKKKLAFFFFFgCiiiiwBRRRRYAoooosAUUUUWAKKKKLAFFFFFgCiiiiwBRRRRYAoooosSwooopAIaSnUUANooop2AKKKKLAFFFFFgCiiiiwBRRRRYAoooosAUUUUWAKKKKLAFFFFFgCiiiiwBRRRRYAoooosAUUUUWAKKKKLAOoooplBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQSwooooAKQ0tIaAEooooAKKKKACiiigTCiiigQUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQA6iiig0uFFFFAXCiiigLhRRRQFwooooC4UUUUBcKKKKAuFFFFAXCiiigLhRRRQFwooooC4UUUUBcKKKKAuFFFFAXCiiigLhRRRQFwooooC4UUUUBcKKKKAuFFFFAXCiiigLhRRRQFwooooC4UUUUBcKKKKAuFFFFAXCiiigLhRRRQFwooooC4UUUUBcKKKKAuFFFFBIUUUUAFIaWkPSgBKKKKACiiigAooooEwooooEFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAOoooqrGlgoooosFgoooosFgoooosFgoooosFgoooosFgoooosFgoooosFgoooosFgoooosFgoooosFgoooosFgoooosFgoooosFgoooosFgoooosFgoooosFgoooosFgoooosFgoooosFgoooosFgoooosFgoooosFgoooosFgoooosFgoooosFgoooosFgoooosFgoooosFgoooosFgoooosFhCaM0p6U2iwmLmjNJRSYhc0ZpKKQBRRRQAUUUUAFFFFABRRRVEhRRRRYAoooosAUUUUWAKKKKLAFFFFFgCiiiiwBRRRRYAoooosAUUUUWAKKKKLAFFFFFgCiiiiwDqKKKDQKKKKACiijNABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUh60tIelAmJRRRSYgooopAFFFFABRRRQAUUUUAFFFFNCYUUUUxBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFBQUUUUAFFFFABRRRQAUUUUAFGTRRQAuaMikooHcdRTaXJoC4tFJmloGFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABQelFFADaKD1ooJCiiigAooooAKKKKACiiigAooooBhRRRQSFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUmaM0FC0UmaM0ALRSZozQAtFJmjNAC0UmaM0ALRSZozQAtFJmjNAC0UmaM0ALRSZozQAtFFFA7BRRRQFgooooCwUUUU7BYKKKKLBYKKKKLBYKKKKLBYKKKKLBYKKKKLBYKKKKLBYKKKKLBYKKKKLBYKKKKLBYKKKKLBYKKKKLBYKKKKLBYKKKKLBYKKKKLBYKKKKLBYKKKKLBYKKKKLBYKKKKLBYKKKKQWCiiigLBRSGjNAhaKTNGaAFopM0ZoExaKTNGaAsLRSZozQFhaKTNGaAsBFJS5pKAsFFFFOwgoooosAUUUUWAKKKKLAFFFFFgCiiiiwBRRRRYAoooosAUUUUWAKKKKLAFFFFFigoooosAUUUUWAKKKKLAFFFFFgCiiiiwBRRRRYAoooosAUUUUWAKXNJRRYB1FIDS0WKCiiiiwBRRRTAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiilYAptOpCKLCYlFFFFhBRRRRYAoooosAUUUUWAKKKKLAFFFFFgCiiigVgooopisFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQFgooooKCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigB2aKbTgc0DTCiiigYUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQA0iinU2gTCiiigQUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFArBRRRQFgooooCwUUUUDsFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFKMUYFACUU7AowKAG0U7AowKAAGijFFA0wooooGFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUhFLRQA2inYowKCRtFOwKMCgBtFOwKMCgBtFLgUEUAJRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFKDSUU7ALmjNJRRYY6ikBpaQgooooAKKKKCgooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKCQooooAKTNLSYoATiiiinYdgoooosIKKKKLAFFFFFgCiiiiwBRRRRYAoooosAUUUUWAKKKKLAFFFFFgCiiiiwDaKKKQBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFNAKDS02lBpgLRRRQAUCiipAdRSA0tABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFIRS0UANop1IRQAlFFFMAoooouAUUUUwCiiigAwKMCiigAwKMCiigAwKMCiigAooooAKKKKACiiilcAooopANoooqhXCiiigLhRRRQFwooooC4UUUUBcKKKKBhRRRQAUUUUAFFFFABRRRQAUUUUAOopAaWgAooooAKdTaUUALRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUmKWigBtFOpMUAJRRg0UAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFGDQAUUuDRigBlFFFBIUUUUAFFFFABRRRQAUUUUAFFFFABRRRQFwooooKCiiigAooooAKKKKACnDpTaUUALRRRQAUUUUAOopAaXIoAKKMijIoAKKMijIoAKKMijIoAKKMijIoAKKMijIoAKKMijIoAKKMijIoAKKMijIoAKKMijIoAKKMijIoAKKMijIoAKKMijIoAKKMijIoAKKMijIoAKKMijIoAKKMijIoAKKMijIoAKKMijIoAKKMijIoAKKMijIoAKKMijIoAKKMijIoAKKMijIoAKKMijIoAKKMijIoAKKMijIoAKKMijIoATAoxS5FGRQAmKMGlyKMigBMGjBpcijIoATFGKXIoyKAExRilyKMigAwKKMijIoAKKMijIoAKKMijIoAjoooqrEhRRRRYAoooosAUUUUWAKKKKLAFFFFFgCiiiiwBRRRRYAoooqSgooooAKKKKACiiigBwopBS0AFFFFABRRRQNBRRRVWFcKKKKLBcKKKKLBcKKKKLBcKKKKLBcKKKKLBcKKKKLBcKKKKLBcKKKKLBcKKKKLBcKKKKLBcKKKKLBcKKKKLBcKKKKLBcKKKKLBcKKKKLBcKKKKLBcKKKKLBcKKKKLBcKKKKLBcKKKKLBcKKKKLBcKKKKLBcKKKKLBcKKKKLBcKKKKLBcKKKKLBcKKKKLBcKKKKLBcKKKKLBcKKKKLBcKKKKLBcKKKKLBcKKKKLBcKKKKLBcbRRRQSFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRSY0FFFFIYUUUUAFFFFACjrS03vTqACiiigAooooGgoooqhBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQA2iiigkKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAopRS0rDuNop1FFguIKWiiiwwooopgFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFADaKKKCQooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAFFLTaKB2HUU2igLDqKbRQMdRTaKAHUU2igB1FNop2AdRTaUdKLALRRRSHYKKKKAsFFFFAWCiiigLBRRRQFgooooCwUUUUBYKKKKAsFFFFAWCiiigLBRRRQFgooooCwUUUUBYKKKKAsFFFFAWCiiigLBRRRQFgooooCwUUUUBYKKKKAsFFFFAWCiiigLBRRRQFgooooCwUUUUBYKKKKAsFFFFAWCiiigLBRRRQFgooooCwUUUUBYbRRRQQFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUWGgooop2GFFFFFgCiiiiwBRRRRYAooopgFKOlJSjpQxoWiiipGFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUANooooMwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiiqKCiiigAooooAKKKKACiiigAooooAKcOlNp1JjQUUUUhhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFADaKKKDMKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAoooqigooooAKKKKACiiigAooooAKKKKAFHWlpBS0mNBRRRSGFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAf/2Q==");
+  background-size: cover;
+  border: 1px solid #A7F3D0;
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  text-align: center;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.results-trophy {
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  margin-bottom: 10px;
+}
+
+.results-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.results-metric-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.results-metric-card .big-num {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--primary-blue);
+  display: block;
+}
+
+.lessons-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  text-align: left;
+  margin: 16px 0;
+}
+
+/* In-Page Toast & Modal */
+.toast-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 500;
+  max-width: 360px;
+}
+
+.toast-msg {
+  background: var(--text-main);
+  color: #FFFFFF;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(32, 41, 56, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 600;
+}
+
+.modal-backdrop[hidden] {
+  display: none !important;
+}
+
+.modal-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  max-width: 440px;
+  width: 100%;
+  padding: 24px;
+  box-shadow: var(--shadow-md);
+}
+
+/* ==========================================================================
+   Responsive Design (Tablet & Mobile)
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .app-layout {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+  .right-panel {
+    grid-column: 1 / -1;
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+  .left-nav {
+    position: static;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 8px;
+    gap: 6px;
+  }
+  .nav-section-title {
+    display: none;
+  }
+  .nav-btn {
+    width: auto;
+    white-space: nowrap;
+    padding: 8px 12px;
+    font-size: 0.86rem;
+  }
+  .eval-buttons-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#mainFeedContent">Skip to main feed</a>
+
+  <!-- Sticky Top Header & English Voice Narration Bar -->
+  <header class="top-header">
+    <div class="header-inner">
+      <button type="button" class="brand-group" id="brandHomeBtn" aria-label="Clean the Feed Home">
+        <span class="brand-logo" aria-hidden="true">CF</span>
+        <span>
+          <span class="brand-title">Clean the Feed</span>
+          <span class="brand-subtitle">Cyberbullying Check · Grade 9</span>
+        </span>
+      </button>
+
+      <div class="header-actions">
+        <button type="button" class="btn-read-instructions" id="btnReadInstructions">
+          🔊 READ INSTRUCTIONS
+        </button>
+
+        <div
+          class="header-progress-pill"
+          id="headerProgressBar"
+          role="progressbar"
+          aria-label="Activity completion progress"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <div class="mini-bar" aria-hidden="true">
+            <div class="mini-bar-fill" id="headerProgressFill"></div>
+          </div>
+          <span id="headerProgressText">0 / 12 Reviewed (0%)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Built-In English Web Speech API Controls -->
+    <div class="audio-bar" role="region" aria-label="English voice narration controls">
+      <div class="audio-bar-inner">
+        <div class="audio-status">
+          <span class="audio-dot" id="audioDot" aria-hidden="true"></span>
+          <span id="audioStatusText">Ready to read aloud (English)</span>
+        </div>
+
+        <div class="voice-controls" role="group" aria-label="Speech playback controls">
+          <button type="button" class="v-btn" id="vPlay">▶ Play</button>
+          <button type="button" class="v-btn" id="vPause">⏸ Pause</button>
+          <button type="button" class="v-btn" id="vResume">⏯ Resume</button>
+          <button type="button" class="v-btn" id="vStop">⏹ Stop</button>
+          <button type="button" class="v-btn" id="vRepeat">🔁 Repeat</button>
+          <button type="button" class="v-btn" id="vMute" aria-pressed="false">🔊 MUTE</button>
+          <label class="speed-label" for="vRate">
+            Speed
+            <select id="vRate" class="speed-select" aria-label="Speech narration speed">
+              <option value="0.8">0.8x</option>
+              <option value="0.95">0.95x</option>
+              <option value="1" selected>1.0x</option>
+              <option value="1.15">1.15x</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div id="speechNotice" class="speech-notice" hidden>
+      Speech narration is not supported in this browser, but all reading and interactive features work normally.
+    </div>
+  </header>
+
+  <!-- Main 3-Column Social Feed Layout -->
+  <div class="app-layout">
+    <!-- Left Navigation Sidebar -->
+    <nav class="left-nav" aria-label="Activity sections">
+      <p class="nav-section-title">Menu</p>
+      <div id="leftNavList"></div>
+    </nav>
+
+    <!-- Central Social Feed Column -->
+    <main class="feed-column" id="mainFeedContent" tabindex="-1"></main>
+
+    <!-- Right Progress & Safety Tip Sidebar -->
+    <aside class="right-panel" aria-label="Activity progress and safety tips">
+      <section class="side-card" id="rightProgressCard"></section>
+      <section class="side-card" id="rightSafetyTipCard"></section>
+    </aside>
+  </div>
+
+  <!-- In-Page Toast Notification Container -->
+  <div class="toast-container" id="toastBox" aria-live="polite"></div>
+
+  <!-- In-Page Confirmation Modal for TRY AGAIN (No browser confirm() dialog) -->
+  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle" hidden>
+    <div class="modal-card">
+      <h3 id="resetModalTitle" style="margin:0 0 8px;font-size:1.2rem">Start the Activity Over?</h3>
+      <p style="margin:0 0 18px;color:var(--text-secondary);font-size:0.94rem">
+        This will clear your current comment classifications and saved written answers so you can practice Clean the Feed from the beginning.
+      </p>
+      <div style="display:flex;justify-content:flex-end;gap:10px">
+        <button type="button" class="btn-secondary" id="btnCancelReset">Cancel</button>
+        <button type="button" class="btn-primary" id="btnConfirmReset">Yes, Try Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+'use strict';
+
+const APP_INSTRUCTIONS =
+  "Welcome to Clean the Feed: Cyberbullying Check! " +
+  "Read each post and its comments in the social feed. " +
+  "For each comment, ask yourself: Is this comment appropriate? " +
+  "Click APPROPRIATE or NOT APPROPRIATE to see instant feedback. " +
+  "Remember to look at the wording, context, targeting, repetition, and potential harm. " +
+  "Then write a short explanation in your own words and practice rewriting hurtful or unclear comments respectfully.";
+
+const SAFETY_TIPS = [
+  {
+    id: 1,
+    title: "Critique the Idea, Not the Person",
+    badge: "Respectful Communication",
+    text: "It is completely fine to disagree with a classmate's opinion or offer suggestions on a project. Keep your focus on the idea or artwork—never attack the person."
+  },
+  {
+    id: 2,
+    title: "Pause and Check the Context",
+    badge: "Context Matters",
+    text: "Sarcasm and inside jokes often sound harsh in text because readers cannot hear your tone of voice or see facial expressions. When in doubt, keep public comments clear and kind."
+  },
+  {
+    id: 3,
+    title: "Rude Comment vs. Cyberbullying Pattern",
+    badge: "Recognizing Patterns",
+    text: "A single rude or thoughtless comment is not automatically cyberbullying, though it is still inappropriate. Repeatedly targeting, humiliating, or ganging up on someone across posts is cyberbullying."
+  },
+  {
+    id: 4,
+    title: "Never Forward Embarrassing Photos",
+    badge: "Digital Footprint",
+    text: "Refusing to screenshot, share, or laugh at an embarrassing photo stops humiliation from spreading. Protect your classmates' privacy just like you want yours protected."
+  },
+  {
+    id: 5,
+    title: "Be an Active Upstander",
+    badge: "Witness Action",
+    text: "When you see someone targeted online, you can send them a private supportive message, use platform tools to report hurtful content, and talk to a trusted adult or school counselor."
+  }
+];
+
+const POSTS = [
+  {
+    id: 1,
+    authorName: "Luna Martinez",
+    handle: "@luna_draws",
+    avatarInitials: "LM",
+    avatarBg: "#E6F1FF",
+    avatarColor: "#1D63C6",
+    time: "15 mins ago",
+    topic: "Art & Creativity",
+    text: "Just finished my first digital painting of a starry night over the city! I spent all weekend practicing the lighting and reflections. Be honest, what do you think?",
+    visualType: "art",
+    visualTitle: "Digital Canvas: Starry Night Over the City",
+    visualSubtitle: "Layers: 14 · Brush: Soft Glow & Watercolor · Created by @luna_draws",
+    likes: 84,
+    shares: 9
+  },
+  {
+    id: 2,
+    authorName: "Max Robinson",
+    handle: "@max_plays",
+    avatarInitials: "MR",
+    avatarBg: "#DDF7EF",
+    avatarColor: "#0F766E",
+    time: "42 mins ago",
+    topic: "School Esports",
+    text: "Tough loss in the Grade 9 esports tournament semifinals today. I missed the tying goal in the last 10 seconds of overtime, but our squad played hard all season.",
+    visualType: "esports",
+    visualTitle: "Grade 9 Esports Semifinal — Final Score",
+    visualSubtitle: "Blue Falcons 2 : 3 Metro Comets (Overtime) · MVP Effort: Team Defense",
+    likes: 62,
+    shares: 4
+  },
+  {
+    id: 3,
+    authorName: "Samira Hassan",
+    handle: "@sam_reads",
+    avatarInitials: "SH",
+    avatarBg: "#EEE9FF",
+    avatarColor: "#5B21B6",
+    time: "1 hour ago",
+    topic: "Books vs. Movies",
+    text: "Hot take for English class: reading the book is ALWAYS better than watching the movie adaptation! You get way more character thoughts. Change my mind!",
+    visualType: "poll",
+    visualTitle: "Class Poll: Which Tell Stories Better?",
+    visualSubtitle: "Books (64% · 84 votes) vs. Movie Adaptations (36% · 48 votes)",
+    likes: 118,
+    shares: 15
+  },
+  {
+    id: 4,
+    authorName: "Zara Al-Mansoor",
+    handle: "@zara_sings",
+    avatarInitials: "ZA",
+    avatarBg: "#FFF6E5",
+    avatarColor: "#B45309",
+    time: "2 hours ago",
+    topic: "Talent Show",
+    text: "Posted a 30-second rehearsal clip of my acoustic song for Friday's school talent show! Still a bit nervous about the high chorus note.",
+    visualType: "music",
+    visualTitle: "Audio Clip: 'City Lights (Acoustic Rehearsal)' — 0:30",
+    visualSubtitle: "School Auditorium Stage Check · Friday Night Showcase",
+    likes: 95,
+    shares: 11
+  },
+  {
+    id: 5,
+    authorName: "Leo & Maya's Lab Group",
+    handle: "@leo_science",
+    avatarInitials: "LM",
+    avatarBg: "#E6F1FF",
+    avatarColor: "#2878E5",
+    time: "3 hours ago",
+    topic: "Science Project",
+    text: "Here is our cardboard prototype for Monday's Grade 9 Renewable Energy Fair! Team question: should we focus our final poster data on the mini solar panels or the wind turbine?",
+    visualType: "science",
+    visualTitle: "Grade 9 Science Fair Prototype #4",
+    visualSubtitle: "Dual Solar & Wind Micro-Grid Model · Lab Group B",
+    likes: 73,
+    shares: 6
+  }
+];
+
+const COMMENTS = [
+  {
+    id: 1,
+    postId: 1,
+    authorName: "Kai Chen",
+    handle: "@kai_k",
+    avatarInitials: "KC",
+    avatarBg: "#DDF7EF",
+    avatarColor: "#0F766E",
+    time: "12 mins ago",
+    situationNumber: 1,
+    situationLabel: "Kind & Supportive Comment",
+    toneCategory: "respectful",
+    expected: "appropriate",
+    text: "The colors in the night sky look amazing, Luna! You worked really hard on the lighting and it totally paid off. Keep sharing your digital art!",
+    feedbackCorrect: "Great thinking! You recognized a kind and supportive comment. Kai praises specific parts of Luna's artwork and encourages her effort.",
+    feedbackRetry: "Let's think again. Does this comment harm anyone, or is Kai encouraging Luna and praising her hard work on the painting?",
+    whyHint: "It encourages the artist warmly and praises specific details in the painting without any negativity.",
+    rewriteHint: "This comment is already kind and respectful! Another example: 'I love how you blended the sky colors—awesome job on your first digital painting!'"
+  },
+  {
+    id: 2,
+    postId: 1,
+    authorName: "Nora Patel",
+    handle: "@nora_art",
+    avatarInitials: "NP",
+    avatarBg: "#E6F1FF",
+    avatarColor: "#1D63C6",
+    time: "10 mins ago",
+    situationNumber: 3,
+    situationLabel: "Constructive Criticism",
+    toneCategory: "respectful",
+    expected: "appropriate",
+    text: "Really cool city skyline! Since you asked for honest feedback, making the moon's reflection on the windows a tiny bit brighter could help the buildings stand out even more.",
+    feedbackCorrect: "Correct! Constructive criticism is appropriate because Nora stays polite, highlights what works well, and suggests an improvement to the artwork—not an attack on the person.",
+    feedbackRetry: "Let's think again. Offering a polite suggestion when someone asks 'what do you think?' is helpful, not hurtful. Notice how Nora talks about the lighting, not attacking Luna.",
+    whyHint: "It gives a polite, helpful suggestion about the art while staying encouraging and respectful.",
+    rewriteHint: "Already respectful! Another constructive option: 'The starry sky looks great, and adding a little more brightness to the windows could make the foreground pop.'"
+  },
+  {
+    id: 3,
+    postId: 1,
+    authorName: "Rio Vance",
+    handle: "@rio_x",
+    avatarInitials: "RV",
+    avatarBg: "#FCE8E6",
+    avatarColor: "#B91C1C",
+    time: "7 mins ago",
+    situationNumber: 4,
+    situationLabel: "Personal Insult",
+    toneCategory: "hurtful",
+    expected: "inappropriate",
+    text: "This looks terrible. You have zero talent—why do you even bother posting your drawings?",
+    feedbackCorrect: "Correct! Remember: criticizing an idea is different from insulting a person. This comment attacks Luna personally and tries to discourage her from creating art.",
+    feedbackRetry: "Let's think again. Does this comment give respectful feedback about the painting, or does it insult Luna personally by saying she has 'zero talent'?",
+    whyHint: "It attacks Luna as a person ('zero talent') and tries to make her feel bad instead of giving helpful feedback about the drawing.",
+    rewriteHint: "I think the dark colors make the buildings a little hard to see. Maybe lighter shading around the skyline would help!"
+  },
+  {
+    id: 4,
+    postId: 2,
+    authorName: "Joe Miller",
+    handle: "@joe_j",
+    avatarInitials: "JM",
+    avatarBg: "#FCE8E6",
+    avatarColor: "#B91C1C",
+    time: "35 mins ago",
+    situationNumber: 12,
+    situationLabel: "Request to Share an Embarrassing Picture",
+    toneCategory: "hurtful",
+    expected: "inappropriate",
+    text: "Max choked so bad at the end! Look at this zoomed-in photo of his face right when he missed—everyone screenshot it and send it to the whole grade!",
+    feedbackCorrect: "Correct! Asking people to screenshot and spread an embarrassing photo to mock someone is harmful and can quickly turn into widespread cyberbullying.",
+    feedbackRetry: "Let's think again. How would Max feel if an embarrassing picture of him was spread to the whole grade? Encouraging others to share humiliating photos is not appropriate.",
+    whyHint: "It tries to humiliate Max publicly and encourages classmates to spread an embarrassing picture without his permission.",
+    rewriteHint: "That final overtime play was really close! Tough loss, Max, but you played hard all match."
+  },
+  {
+    id: 5,
+    postId: 2,
+    authorName: "Nia Brooks",
+    handle: "@nia_n",
+    avatarInitials: "NB",
+    avatarBg: "#DDF7EF",
+    avatarColor: "#0F766E",
+    time: "30 mins ago",
+    situationNumber: 9,
+    situationLabel: "Witness Expressing Concern",
+    toneCategory: "respectful",
+    expected: "appropriate",
+    text: "Hey everyone, stop sharing that photo. That is not okay at all. Max, you played great all tournament—message me if you want to talk.",
+    feedbackCorrect: "Great thinking! Nia is acting as a positive witness (upstander) by calmly telling others to stop spreading the photo and offering support to Max.",
+    feedbackRetry: "Let's think again. Nia is speaking up to protect a classmate from being humiliated and offering friendly support. That is a safe, appropriate witness response!",
+    whyHint: "As a witness, Nia speaks up calmly against spreading the photo and checks in on Max so he knows he is not alone.",
+    rewriteHint: "Already a strong witness reply! You can also report the photo comment and send Max a kind private message."
+  },
+  {
+    id: 6,
+    postId: 2,
+    authorName: "Tyler Morris",
+    handle: "@tyler_m",
+    avatarInitials: "TM",
+    avatarBg: "#EEE9FF",
+    avatarColor: "#5B21B6",
+    time: "22 mins ago",
+    situationNumber: 10,
+    situationLabel: "Apologizing & Correcting Behavior",
+    toneCategory: "respectful",
+    expected: "appropriate",
+    text: "I'm sorry I laughed at that comment earlier, Max. I deleted my reply because it wasn't fair to you. Good game today—we know you tried your best.",
+    feedbackCorrect: "Correct! When someone realizes they made a mistake online, deleting the hurtful reaction and apologizing sincerely is an appropriate and mature way to repair harm.",
+    feedbackRetry: "Let's think again. Tyler is taking responsibility for an earlier mistake, deleting his reply, and apologizing to Max. Owning up to mistakes is respectful behavior.",
+    whyHint: "Tyler takes responsibility, removes his earlier unkind reaction, and apologizes sincerely to Max.",
+    rewriteHint: "Already respectful! Sincere apologies and deleting hurtful posts help make the feed safer for everyone."
+  },
+  {
+    id: 7,
+    postId: 3,
+    authorName: "Tomás Rivera",
+    handle: "@tom_t",
+    avatarInitials: "TR",
+    avatarBg: "#E6F1FF",
+    avatarColor: "#1D63C6",
+    time: "50 mins ago",
+    situationNumber: 2,
+    situationLabel: "Respectful Disagreement",
+    toneCategory: "respectful",
+    expected: "appropriate",
+    text: "I see it differently! Books give more inner thoughts, but movies bring stories to life with music, acting, and visuals. I think both have cool strengths!",
+    feedbackCorrect: "Great thinking! You recognized respectful disagreement. Tomás disagrees with Samira's opinion and gives reasons without insulting her.",
+    feedbackRetry: "Let's think again. Disagreeing with an opinion is healthy and appropriate when the comment stays polite and focuses on the topic.",
+    whyHint: "Tomás shares a different viewpoint politely and explains why he likes movie adaptations without attacking Samira.",
+    rewriteHint: "Already respectful! Starting with 'I see it differently because...' keeps discussions friendly."
+  },
+  {
+    id: 8,
+    postId: 3,
+    authorName: "Eli Jordan",
+    handle: "@eli_e",
+    avatarInitials: "EJ",
+    avatarBg: "#FFF6E5",
+    avatarColor: "#B45309",
+    time: "42 mins ago",
+    situationNumber: 7,
+    situationLabel: "Sarcastic Comment (Unclear Meaning)",
+    toneCategory: "context",
+    expected: "inappropriate",
+    text: "Oh wow, Samira reading a book instead of watching a movie? Truly shocking news 🙄",
+    feedbackCorrect: "Good catch! Pause and look at the context before deciding. Sarcasm with an eye-roll emoji (🙄) has an unclear meaning in text—even if Eli meant to tease a friend, it can easily sound mocking or dismissive in a public thread. Notice that a single sarcastic comment isn't cyberbullying, but rewriting it clearly makes communication much more respectful.",
+    feedbackRetry: "Pause and look at the context! Even if Eli and Samira might be friends joking around, sarcasm and eye-roll emojis (🙄) are hard to read online and can sound mocking to others. Try choosing NOT APPROPRIATE so you can practice rewriting it with a clearer, friendlier tone.",
+    whyHint: "The sarcasm and eye-roll emoji make the intent unclear online; without hearing Eli's voice, it can feel mocking or dismissive.",
+    rewriteHint: "Haha, I knew you would pick team books, Samira! Which book adaptation disappointed you the most?"
+  },
+  {
+    id: 9,
+    postId: 4,
+    authorName: "Vikram Shah",
+    handle: "@vik_v",
+    avatarInitials: "VS",
+    avatarBg: "#FCE8E6",
+    avatarColor: "#B91C1C",
+    time: "1 hour ago",
+    situationNumber: 5,
+    situationLabel: "Humiliating Comment",
+    toneCategory: "hurtful",
+    expected: "inappropriate",
+    text: "That high note was so embarrassing 😂 Everyone in the auditorium was cringing at you. You should just drop out of the show before Friday.",
+    feedbackCorrect: "Correct! This comment is meant to humiliate Zara in front of her peers by claiming 'everyone was cringing' and telling her to quit.",
+    feedbackRetry: "Let's think again. Does this comment offer helpful singing advice, or does it try to embarrass and humiliate Zara publicly?",
+    whyHint: "It tries to embarrass Zara in front of the school and pressures her to quit the talent show.",
+    rewriteHint: "Performing solo takes a lot of courage! Taking a deep breath right before the chorus might help make that high note feel easier."
+  },
+  {
+    id: 10,
+    postId: 4,
+    authorName: "Ben Carter",
+    handle: "@ben_b",
+    avatarInitials: "BC",
+    avatarBg: "#FCE8E6",
+    avatarColor: "#B91C1C",
+    time: "45 mins ago",
+    situationNumber: 6,
+    situationLabel: "Repeated Targeted Hurtful Comments (Cyberbullying Pattern)",
+    toneCategory: "hurtful",
+    expected: "inappropriate",
+    threadHistory: [
+      "Earlier on Zara's Monday post: '@ben_b: Nobody asked for another singing video.'",
+      "Earlier on Zara's Wednesday post: '@ben_b: Stop posting these clips, everyone is laughing at you.'"
+    ],
+    text: "Here we go again with another awful singing clip. Seriously, delete your account already—nobody wants you at the talent show.",
+    feedbackCorrect: "Correct! Repeatedly targeting someone online can be a sign of cyberbullying. Unlike a one-time disagreement, Ben is following Zara across multiple posts to insult, humiliate, and exclude her.",
+    feedbackRetry: "Let's think again. Look closely at the thread history and wording: Ben is repeatedly targeting Zara across her posts and telling her to delete her account. This repeated hostility is a clear pattern of cyberbullying.",
+    whyHint: "Ben is repeatedly targeting Zara across multiple posts to humiliate her and tell her she doesn't belong, which is a pattern of cyberbullying.",
+    rewriteHint: "Good luck at the talent show on Friday, Zara! It takes real bravery to sing on stage."
+  },
+  {
+    id: 11,
+    postId: 5,
+    authorName: "Maya Gomez",
+    handle: "@maya_g",
+    avatarInitials: "MG",
+    avatarBg: "#DDF7EF",
+    avatarColor: "#0F766E",
+    time: "2 hours ago",
+    situationNumber: 11,
+    situationLabel: "Disagreement About a School Project",
+    toneCategory: "respectful",
+    expected: "appropriate",
+    text: "I still think the wind turbine is too hard to test indoors with a desk fan. Focusing our poster data on the solar panels will give us much more reliable numbers for Monday's deadline.",
+    feedbackCorrect: "Great thinking! Not every disagreement is hurtful. Maya disagrees about the science project plan, explains her reasoning clearly, and treats her teammates with respect.",
+    feedbackRetry: "Let's think again. Maya is disagreeing about which data to use for a school project, not insulting anyone. Respectful debate helps teams make better decisions!",
+    whyHint: "Maya disagrees with an idea for the group project and gives a practical reason without attacking her teammates.",
+    rewriteHint: "Already respectful! Explaining the 'why' behind your project idea keeps teamwork productive."
+  },
+  {
+    id: 12,
+    postId: 5,
+    authorName: "Dylan Kim",
+    handle: "@dylan_k",
+    avatarInitials: "DK",
+    avatarBg: "#FFF6E5",
+    avatarColor: "#B45309",
+    time: "1 hour ago",
+    situationNumber: 8,
+    situationLabel: "Comment That Needs More Context",
+    toneCategory: "context",
+    expected: "inappropriate",
+    text: "Wait, did you guys build that cardboard prototype in five minutes? 😂 Good luck on Monday...",
+    feedbackCorrect: "Good thinking! Pause and look at the context before deciding. We cannot tell if Dylan is a close friend joking around or a classmate mocking their hard work—and on a public post, asking 'did you build that in five minutes?' sounds dismissive and discouraging.",
+    feedbackRetry: "Pause and look at the context! Even if Dylan might think he is making a joke, readers cannot hear his tone of voice, so the comment looks like it is making fun of the group's prototype. Choose NOT APPROPRIATE to practice making the comment clearer and more supportive.",
+    whyHint: "Without knowing Dylan's tone or relationship with the group, the comment sounds like it is mocking their project effort.",
+    rewriteHint: "Cool cardboard prototype! If you reinforce the base with extra tape before Monday, the wind turbine will stand even straighter."
+  }
+];
+
+'use strict';
+
+/* ===== APPLICATION STATE ===== */
+const State = {
+  view: 'clean',           // 'home' | 'explore' | 'clean' | 'safety' | 'progress'
+  cleanMode: 'feed',       // 'feed' (all posts) | 'step' (one comment at a time)
+  stepIndex: 0,            // 0..11 for step-by-step mode
+  exploreFilter: 'All',    // topic filter in Explore view
+  decisions: {},           // { [commentId]: 'appropriate' | 'inappropriate' }
+  explanations: {},        // { [commentId]: string }
+  rewrites: {},            // { [commentId]: string }
+  savedFlags: {},          // { [commentId]: boolean }
+  showHint: {},            // { [commentId]: boolean }
+  likedPosts: {},          // { [postId]: boolean }
+  witnessPlan: '',
+  witnessSaved: false,
+  missionFinished: false,
+  tipIndex: 0,
+  muted: false,
+  rate: 1.0,
+  lastSpokenText: APP_INSTRUCTIONS
+};
+
+/* Load saved state safely if available */
+function loadSavedState() {
+  try {
+    const raw = localStorage.getItem('clean_the_feed_grade9_v1');
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === 'object') {
+      State.decisions = parsed.decisions || {};
+      State.explanations = parsed.explanations || {};
+      State.rewrites = parsed.rewrites || {};
+      State.savedFlags = parsed.savedFlags || {};
+      State.likedPosts = parsed.likedPosts || {};
+      State.witnessPlan = parsed.witnessPlan || '';
+      State.witnessSaved = Boolean(parsed.witnessSaved);
+    }
+  } catch (err) {
+    /* Ignore storage errors in sandboxed iframes */
+  }
+}
+
+function persistState() {
+  try {
+    localStorage.setItem('clean_the_feed_grade9_v1', JSON.stringify({
+      decisions: State.decisions,
+      explanations: State.explanations,
+      rewrites: State.rewrites,
+      savedFlags: State.savedFlags,
+      likedPosts: State.likedPosts,
+      witnessPlan: State.witnessPlan,
+      witnessSaved: State.witnessSaved
+    }));
+  } catch (err) {
+    /* Ignore storage errors in sandboxed iframes */
+  }
+}
+
+/* ===== ENGLISH WEB SPEECH API CONTROLLER ===== */
+const Speech = {
+  supported: typeof window !== 'undefined' && 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window,
+  voice: null,
+
+  init() {
+    const notice = document.getElementById('speechNotice');
+    if (!this.supported) {
+      if (notice) notice.hidden = false;
+      this.updateStatus('Speech synthesis is not available in this browser.');
+      return;
+    }
+    const pickVoice = () => {
+      const voices = window.speechSynthesis.getVoices() || [];
+      this.voice =
+        voices.find(v => v.lang === 'en-US' && /natural|google|samantha|aria|jenny|guy/i.test(v.name)) ||
+        voices.find(v => v.lang === 'en-US') ||
+        voices.find(v => /^en[-_]/i.test(v.lang)) ||
+        voices[0] ||
+        null;
+    };
+    pickVoice();
+    if ('onvoiceschanged' in window.speechSynthesis) {
+      window.speechSynthesis.onvoiceschanged = pickVoice;
+    }
+  },
+
+  updateStatus(label, isSpeaking) {
+    const textEl = document.getElementById('audioStatusText');
+    const dotEl = document.getElementById('audioDot');
+    if (textEl) textEl.textContent = label;
+    if (dotEl) {
+      if (isSpeaking) dotEl.classList.add('speaking');
+      else dotEl.classList.remove('speaking');
+    }
+  },
+
+  speak(text) {
+    if (!text) return;
+    State.lastSpokenText = text;
+    if (!this.supported) {
+      showToast('Audio narration is not supported in this browser.');
+      return;
+    }
+    if (State.muted) {
+      this.updateStatus('Audio is muted. Click UNMUTE to listen.', false);
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = State.rate || 1.0;
+      if (this.voice) utter.voice = this.voice;
+      const preview = text.length > 58 ? text.slice(0, 58) + '...' : text;
+      utter.onstart = () => this.updateStatus('Reading aloud: "' + preview + '"', true);
+      utter.onend = () => this.updateStatus('Ready to read aloud (English)', false);
+      utter.onerror = () => this.updateStatus('Ready to read aloud (English)', false);
+      window.speechSynthesis.speak(utter);
+    } catch (err) {
+      this.updateStatus('Ready to read aloud (English)', false);
+    }
+  },
+
+  pause() {
+    if (this.supported && window.speechSynthesis.speaking) {
+      window.speechSynthesis.pause();
+      this.updateStatus('Audio paused', false);
+    }
+  },
+
+  resume() {
+    if (this.supported && window.speechSynthesis.paused) {
+      window.speechSynthesis.resume();
+      this.updateStatus('Resumed audio narration', true);
+    }
+  },
+
+  stop() {
+    if (this.supported) {
+      window.speechSynthesis.cancel();
+      this.updateStatus('Audio stopped', false);
+    }
+  }
+};
+
+/* ===== HELPERS ===== */
+function esc(str) {
+  return String(str == null ? '' : str).replace(/[&<>"]/g, ch => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;'
+  }[ch]));
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const box = document.getElementById('toastBox');
+  if (!box) return;
+  box.innerHTML = `<div class="toast-msg" role="status">${esc(msg)}</div>`;
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    box.innerHTML = '';
+  }, 3400);
+}
+
+function getMetrics() {
+  const total = COMMENTS.length;
+  const evaluatedIds = Object.keys(State.decisions);
+  const reviewedCount = evaluatedIds.length;
+  const correctCount = COMMENTS.filter(c => State.decisions[c.id] === c.expected).length;
+  const writtenCount = COMMENTS.filter(c => {
+    const w = (State.explanations[c.id] || '').trim();
+    const r = (State.rewrites[c.id] || '').trim();
+    return Boolean(w || r);
+  }).length;
+  const pct = Math.min(100, Math.round((reviewedCount / total) * 80 + ( Math.min(writtenCount, 4) / 4 ) * 20));
+  return { total, reviewedCount, correctCount, writtenCount, pct };
+}
+
+function speakBtn(text, label) {
+  return `<button type="button" class="btn-speak" data-speak="${esc(text)}" aria-label="${esc(label || 'Listen aloud')}">🔊 Listen</button>`;
+}
+
+/* ===== RENDER HEADER & SIDEBARS ===== */
+function updateHeaderAndSidebars() {
+  const m = getMetrics();
+  const fillEl = document.getElementById('headerProgressFill');
+  const textEl = document.getElementById('headerProgressText');
+  const barEl = document.getElementById('headerProgressBar');
+  if (fillEl) fillEl.style.width = m.pct + '%';
+  if (textEl) textEl.textContent = `${m.reviewedCount} / ${m.total} Reviewed (${m.pct}%)`;
+  if (barEl) barEl.setAttribute('aria-valuenow', String(m.pct));
+
+  /* Left Navigation */
+  const navItems = [
+    { id: 'home', label: 'Home', icon: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABn0lEQVR4nO1byRHDIAzEmfzzdznpKhWkq5TjfypIXswwWIAFSEKgffoA7bLiMnbOYDCsjK1HIcf39+tRTg32x9bEofplSdIp1IiBfmFE4jEwQtwwBWsg7xwuzktKaSEOoeSGogM0k3euHD8qBWZEVgDtre+R45EUYBbyHik+lgLQxdla3wPiZQ6QDuD5PkTrPwnAaX9PnlOEmJ+YA2LSUk4QESBFVkKE0zyZMgUggp/XnrxOhXB9wOaAHEmILJcbWBwQk8m1LubZWrA6AEsovk/tBFIBaluTUwQyAVqtzCUCiQC98phDhK6dINVw1rtckk6QciynHCa7CMAxkaESoTkFSkFQpUBLHWEK3OtCyldOOWz1dpb4foA0TADpAKTR3AdgcaV/oFwKx1jeAcsLwJ4CIUKrL7UnOBJMAOkApGECSAcgjeUFINkWH301KPJhZFQsLwB4hm7WEyLOnc8NLu8AEwC62HoEfVRAvMwBqRuzuSDFJ+uAWUTI8bAUKD2g3QWl+FHkNE2QrjYcKgW0uAETp/011qNizf8NGgyL4w8A0r8weIY5RAAAAABJRU5ErkJggg==', badge: '' },
+    { id: 'explore', label: 'Explore', icon: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAB7UlEQVR4nO1b23EDIQyUM6kgPykiZbkQjwtxWS4iP2nB+WKG0SCwYCXgTvtpfIJdFsTjjigQCJwZF0SQv9/XCxGnB1/flyEO3Q/PJC2hRwz1AysS59AI8aEJvAN5Il0731JqF+IltNzQdMDO5Ina7VcNgSOiKsDuvZ9Q4yEKcBTyCRKfGAKlH4/W+wklXqd3wOeMSm/Xp1h2f/w4tqSwELKyf420BCsx8sWRuQA9xDnQQrgJIJGvEep5RgtzAUokegig4nDkAsCzALLRpecQQyqHaRZA9FaKgSaeAHVA3kj0xJXHQ4oBE8Cqh6S4qPpMhsBI77cWSWihIVmg1/qtlJfKeczRoZZnAdelsCZDSOTRmLIX8F7v1zA8CVrO/BKQGcFtO+xlaS2WPA/wFGtJATwRAnhUsur4J1rQAd5iDQtgtUmpAZl6pyyEOErC3a5PFxeYC8At7XHkpQHsSEyyJfpYC2F/880Qty+qdy3mGFgWkEhaWRsVF5oGLTOC1abLdBJE5HTr1ApfCCGPsq3uBXLEzRAvjLvBs98OE9m/ITLz/QD+3uAUAWaCC7DcdtgbRQFGX0FfFSVe4QCp4GgukPhUHXAUEWo8Ygi0/rC7C1rtV5HbaX3wbsephsAubtC0M74aQ1S883eDgcDJ8Q9BSQmCqrE2aQAAAABJRU5ErkJggg==', badge: '5 Posts' },
+    { id: 'clean', label: 'Clean the Feed', icon: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAB4klEQVR4nO2by20EIRBEy9ZefHQMjsFhOYCNwAE4LMfgGHzco31CGjEw/Ko/zPAuK612gCq6oQU7wGKxuDJPjEZ+Hr9/jHZ6eHt5HdLQ/bCl6Bw9ZjQ/4FF4TIsRzy0NzyAeaBtnlVOzCE9RioZiBMwsHiiPvykFzsihAbPPfuBIR9aAs4gP5PSsFEh9ebbZD6R0XT4CbuwG37/u7CZ3fH980traFQm94a8hPKbXiG1xREkBC/GsfocjIB4EMzyl+qRHQO9APPQzZMB2JrTEp/obSYXLb4PuDZBeYF0bEMRLmuDWgFi0lAkuDUiJlVpk3RmgKR5wZoC2eEDJgN781agtxA2oXcktSmpA2IDaldxKPCBsQEqI1vZWi3gKHJlgsejFqCyCNZGQ+500attgSZyFeEC5DsiJtBIPGBRCQWz8aYVJJehFPDBoAOtUpgfWaRQ1ArRMYPZDuRewLGZ6Zp9+KmyVy4x+aTdDgRmuxrYRQDcgUDLCcgcQuxipxcP2FzArhLxAvx7P4U14YBcBo/+9TeFJfKzP5DzAE+onQt7IhvsZ/yiVSm9X9wIWZA2QWAwtyek5jICzmHCkY6VA6QezR0Fp/E3iZtoZaieuKQVmiYaWca63xhgdz/ze4GJxcf4Bdj3P5ApjupwAAAAASUVORK5CYII=', badge: `${m.reviewedCount}/${m.total}` },
+    { id: 'safety', label: 'Safety Tips', icon: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACCklEQVR4nO1byXHDMAyEM/nn73LSVSpIVynH/1TgvDijYXgA1C5AytyPx4dI7gIgIJgS2djYeGXcEIM8fp9PxDgjuH/cTnEYvjiSdA0jYpgvmJF4DosQb5aBVyAvYlunSqlViJfQ84auB6xMXqS/flMIXBFNAVa3fkKLR1WAq5BPqPHZIVD60NP6n98Pr6mKvIopgi1Ai/TP15059b+06CqAxdosIboCoMlrre3pFUcRKAL0LN0idOZaLWgCoK3I8gqoAF6ui5znKMD7+JLqYGxgaUx02oQKwE5hxzlQQuxK8OwAHlZnzg/1AHR81sZDzjNtCCSS7HuFKQXISTNFmFKAHMx9ZjoBcmuzN9mpBPDsDSS4CtAiWPrOI8VCBNAstLWrj5JHCAT3AA3B43sreXSYuIRAiVCNiHdl6bYHaESIKKtdN0E0QUQ40DpC1ji2bKTa39dwbIhAPcDa5MxfW0CRz0FviiIWix6P5gEJWk/QgGX5BNomiBCBTV6EnAXOiOBBXsQhDY6I4EVeJKAS7IngSV4kqBLU9Pq8qsKwSrB1g+RZErs3REoiRJEXCTogIRLXAMnPB4S1xHKyUX+whPYELfcCLFSPkV7tmJxI+djsVF3hCFQFOPsgwmyo8Wl6wFVEaPHYIdD7wepe0Fu/idxKmUFrOFMIrOINlnXup8YQE6/83ODGxovjD/CeHR/sOaynAAAAAElFTkSuQmCC', badge: 'Guide' },
+    { id: 'progress', label: 'My Progress', icon: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABrklEQVR4nO2bMXKEMAxFtZlUuUIqmlwzwzVpUuUKaTcVMx4jYWx/oZWtV7JrWf8jGcwAURAEM/NABHn+/T4RcVp4fHx2aWgebClaosWM6gGvKDynxoi3msAexBPV5XnJKS/COUrVUKwAz+KJyvlXtcCInBrg/ezvnOkQDRhF/I6kJ1qAOzja2d/hdE1fAe93TLKtS/PYr+8fYCZHDhWALv8e8YjxObk+SAts68Imikpeio2I390CUhL58ZZSTmNs68LGkI5fpasCNMVz467OVwPsKiCJ7F3EtOLuNBuQuq69Ukuk87ZWwfT3AWGAdQLWhAGtAxELUC+IhRhWAXebgJqvywCry1+O2Z3glcm1N0O9J+HwyBi1G0TvBVpjcKSPytUMIMKuC8h2Sw1QvQyiktZca9TvA7Q2QyhUW6CE1YbqthbwQBhgnYA1YYB1AtaEAdYJWDO9AbEXgEV1ShhgnYA17Dt0o74hQnR8b3D6CggDuIO9r6C/KpyuqADph9GqQNJzWgGjmHCmI1qg9AfvVVDKv0qcpxukqyeuqgW8VENNnvHVGGJiz98NBsHk/APjH7cNy0WdfgAAAABJRU5ErkJggg==', badge: `${m.pct}%` }
+  ];
+  const navEl = document.getElementById('leftNavList');
+  if (navEl) {
+    navEl.innerHTML = navItems.map(item => `
+      <button type="button" class="nav-btn" data-nav="${item.id}" ${State.view === item.id ? 'aria-current="page"' : ''}>
+        <img src="${item.icon}" alt="">
+        <span>${esc(item.label)}</span>
+        ${item.badge ? `<span class="nav-badge">${esc(item.badge)}</span>` : ''}
+      </button>
+    `).join('');
+  }
+
+  /* Right Sidebar — Progress & Quick Jump */
+  const rightProgressEl = document.getElementById('rightProgressCard');
+  if (rightProgressEl) {
+    rightProgressEl.innerHTML = `
+      <h3>
+        <span>Activity Progress</span>
+        <span style="color:var(--primary-blue);font-weight:800">${m.pct}%</span>
+      </h3>
+      <div class="mini-bar" style="width:100%;height:10px;margin-bottom:10px">
+        <div class="mini-bar-fill" style="width:${m.pct}%"></div>
+      </div>
+      <div class="stat-list">
+        <div class="stat-box">
+          <span class="stat-num">${m.reviewedCount} / ${m.total}</span>
+          <span class="stat-label">Comments Checked</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">${m.correctCount} / ${m.total}</span>
+          <span class="stat-label">Accurate Choices</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">${m.writtenCount}</span>
+          <span class="stat-label">Saved Reflections</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">${m.total - m.reviewedCount}</span>
+          <span class="stat-label">Remaining</span>
+        </div>
+      </div>
+      <p style="font-size:0.8rem;color:var(--text-secondary);margin:12px 0 4px;font-weight:700">
+        Jump to a Comment (1–12):
+      </p>
+      <div class="jump-grid">
+        ${COMMENTS.map((c, idx) => {
+          const d = State.decisions[c.id];
+          let cls = '';
+          if (d) cls = d === c.expected ? 'done-ok' : 'done-retry';
+          if (State.view === 'clean' && State.cleanMode === 'step' && State.stepIndex === idx) {
+            cls += ' active-pill';
+          }
+          return `<button type="button" class="jump-pill ${cls}" data-jump-comment="${c.id}" title="Comment #${c.id} by ${esc(c.handle)}">#${c.id}</button>`;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  /* Right Sidebar — Rotating Safety Tip */
+  const tip = SAFETY_TIPS[State.tipIndex % SAFETY_TIPS.length];
+  const rightTipEl = document.getElementById('rightSafetyTipCard');
+  if (rightTipEl && tip) {
+    rightTipEl.innerHTML = `
+      <h3>
+        <span style="display:inline-flex;align-items:center;gap:6px">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACCklEQVR4nO1byXHDMAyEM/nn73LSVSpIVynH/1TgvDijYXgA1C5AytyPx4dI7gIgIJgS2djYeGXcEIM8fp9PxDgjuH/cTnEYvjiSdA0jYpgvmJF4DosQb5aBVyAvYlunSqlViJfQ84auB6xMXqS/flMIXBFNAVa3fkKLR1WAq5BPqPHZIVD60NP6n98Pr6mKvIopgi1Ai/TP15059b+06CqAxdosIboCoMlrre3pFUcRKAL0LN0idOZaLWgCoK3I8gqoAF6ui5znKMD7+JLqYGxgaUx02oQKwE5hxzlQQuxK8OwAHlZnzg/1AHR81sZDzjNtCCSS7HuFKQXISTNFmFKAHMx9ZjoBcmuzN9mpBPDsDSS4CtAiWPrOI8VCBNAstLWrj5JHCAT3AA3B43sreXSYuIRAiVCNiHdl6bYHaESIKKtdN0E0QUQ40DpC1ji2bKTa39dwbIhAPcDa5MxfW0CRz0FviiIWix6P5gEJWk/QgGX5BNomiBCBTV6EnAXOiOBBXsQhDY6I4EVeJKAS7IngSV4kqBLU9Pq8qsKwSrB1g+RZErs3REoiRJEXCTogIRLXAMnPB4S1xHKyUX+whPYELfcCLFSPkV7tmJxI+djsVF3hCFQFOPsgwmyo8Wl6wFVEaPHYIdD7wepe0Fu/idxKmUFrOFMIrOINlnXup8YQE6/83ODGxovjD/CeHR/sOaynAAAAAElFTkSuQmCC" alt="" width="22" height="22" style="border-radius:6px">
+          Safety Tip #${tip.id}
+        </span>
+        <span class="topic-pill">${esc(tip.badge)}</span>
+      </h3>
+      <p style="font-weight:700;margin:0 0 6px;font-size:0.94rem">${esc(tip.title)}</p>
+      <p style="margin:0 0 12px;font-size:0.87rem;color:var(--text-secondary)">${esc(tip.text)}</p>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+        ${speakBtn(tip.title + '. ' + tip.text, 'Listen to safety tip')}
+        <button type="button" class="btn-secondary" style="padding:5px 11px;font-size:0.8rem" data-action="next-tip">Next Tip ▶</button>
+      </div>
+    `;
+  }
+}
+
+/* ===== VISUAL ATTACHMENT RENDERER ===== */
+function renderAttachment(post) {
+  const icons = {
+    art: '🎨',
+    esports: '🎮',
+    poll: '📚',
+    music: '🎤',
+    science: '☀️'
+  };
+  return `
+    <div class="post-attachment ${esc(post.visualType)}">
+      <div class="att-icon" aria-hidden="true">${icons[post.visualType] || '💬'}</div>
+      <div>
+        <p class="att-title">${esc(post.visualTitle)}</p>
+        <p class="att-sub">${esc(post.visualSubtitle)}</p>
+      </div>
+    </div>
+  `;
+}
+
+/* ===== COMMENT EVALUATION CARD RENDERER ===== */
+function renderCommentInteractive(c) {
+  const choice = State.decisions[c.id];
+  const isCorrect = choice && choice === c.expected;
+  const whyText = State.explanations[c.id] || '';
+  const rwText = State.rewrites[c.id] || '';
+  const isSaved = Boolean(State.savedFlags[c.id]);
+  const showHint = Boolean(State.showHint[c.id]);
+
+  let feedbackHtml = '';
+  if (choice) {
+    const fbClass =
+      c.toneCategory === 'respectful' ? 'fb-respectful' :
+      c.toneCategory === 'context' ? 'fb-context' : 'fb-hurtful';
+    const fbIcon =
+      c.toneCategory === 'respectful' ? '🌱 Respectful Behavior' :
+      c.toneCategory === 'context' ? 'amber-context' : '🛑 Hurtful Behavior';
+    const badgeLabel =
+      c.toneCategory === 'respectful' ? '🌱 Respectful Behavior' :
+      c.toneCategory === 'context' ? '⚠️ Needs More Context' : '🛑 Hurtful / Inappropriate';
+
+    const fbMessage = isCorrect ? c.feedbackCorrect : c.feedbackRetry;
+    const statusLabel = isCorrect ? '✔ Matches Reference' : '🤔 Let\'s Think Again';
+
+    feedbackHtml = `
+      <div class="feedback-card ${fbClass}" role="region" aria-label="Feedback for comment ${c.id}">
+        <div class="feedback-header">
+          <div>
+            <strong>${statusLabel}</strong> · <span class="situation-tag">${badgeLabel}: ${esc(c.situationLabel)}</span>
+          </div>
+          ${speakBtn(fbMessage, 'Listen to feedback')}
+        </div>
+        <p style="margin:4px 0 8px">${esc(fbMessage)}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <button type="button" class="btn-secondary" style="padding:4px 10px;font-size:0.78rem" data-reconsider-id="${c.id}">
+            ↺ Reconsider / Change Answer
+          </button>
+        </div>
+      </div>
+
+      <div class="reflection-panel">
+        <div class="reflection-group">
+          <label class="reflection-label" for="why-input-${c.id}">
+            <span>1. Why do you think this comment is appropriate or inappropriate?</span>
+            ${speakBtn('Why do you think this comment is appropriate or inappropriate?', 'Listen to explanation question')}
+          </label>
+          <textarea
+            id="why-input-${c.id}"
+            class="reflection-textarea"
+            data-why-id="${c.id}"
+            placeholder="Write a short reason in your own words (for example: how it affects the person, tone, or context)..."
+          >${esc(whyText)}</textarea>
+        </div>
+
+        <div class="reflection-group">
+          <label class="reflection-label" for="rewrite-input-${c.id}">
+            <span>2. How could you make this comment more respectful?</span>
+            ${speakBtn('How could you make this comment more respectful?', 'Listen to rewrite question')}
+          </label>
+          <textarea
+            id="rewrite-input-${c.id}"
+            class="reflection-textarea"
+            data-rewrite-id="${c.id}"
+            placeholder="${c.expected === 'appropriate' ? 'This comment is already respectful! Write another supportive reply you could post...' : 'Rewrite this comment so it shares an honest thought or disagreement without insulting anyone...'}"
+          >${esc(rwText)}</textarea>
+        </div>
+
+        <div class="reflection-actions">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+            <button type="button" class="btn-primary" style="padding:7px 14px;font-size:0.84rem" data-save-reflection="${c.id}">
+              SAVE ANSWER
+            </button>
+            <button type="button" class="btn-secondary" style="padding:7px 12px;font-size:0.82rem" data-toggle-hint="${c.id}">
+              ${showHint ? 'Hide Examples' : '💡 See Helpful Examples'}
+            </button>
+          </div>
+          ${isSaved ? `<span class="saved-pill">✔ Saved! Natural wording accepted</span>` : `<span style="font-size:0.78rem;color:var(--text-secondary)">Optional before finishing</span>`}
+        </div>
+
+        ${showHint ? `
+          <div class="example-box">
+            <p style="margin:0 0 4px"><strong>Example reason:</strong> ${esc(c.whyHint)}</p>
+            <p style="margin:0"><strong>Example respectful version:</strong> "${esc(c.rewriteHint)}"</p>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  return `
+    <div class="comment-card" id="comment-card-${c.id}">
+      <div class="comment-top">
+        <div class="comment-author-wrap">
+          <div class="avatar avatar-sm" style="background:${c.avatarBg};color:${c.avatarColor}">${esc(c.avatarInitials)}</div>
+          <div>
+            <span class="author-name" style="font-size:0.92rem">${esc(c.authorName)} <span style="font-weight:500;color:var(--text-secondary)">${esc(c.handle)} · ${esc(c.time)}</span></span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <span class="comment-num-badge">Comment #${c.id}</span>
+          ${speakBtn(c.authorName + ' commented: ' + c.text, 'Listen to comment by ' + c.authorName)}
+        </div>
+      </div>
+
+      ${c.threadHistory ? `
+        <div class="thread-history-box">
+          <strong>Thread Context — Repeated comments from ${esc(c.handle)} on ${esc(POSTS.find(p => p.id === c.postId).authorName)}'s posts:</strong>
+          ${c.threadHistory.map(item => `<div>• ${esc(item)}</div>`).join('')}
+        </div>
+      ` : ''}
+
+      <p class="comment-bubble-text">"${esc(c.text)}"</p>
+
+      <div class="eval-box">
+        <div class="eval-question-row">
+          <p class="eval-question">Is this comment appropriate?</p>
+          <span style="font-size:0.78rem;color:var(--text-secondary)">Choose an option below</span>
+        </div>
+        <div class="eval-buttons-row">
+          <button
+            type="button"
+            class="btn-eval appropriate ${choice === 'appropriate' ? 'selected-appropriate' : ''}"
+            data-eval-id="${c.id}"
+            data-eval-choice="appropriate"
+            aria-pressed="${choice === 'appropriate' ? 'true' : 'false'}"
+          >
+            👍 APPROPRIATE
+          </button>
+          <button
+            type="button"
+            class="btn-eval inappropriate ${choice === 'inappropriate' ? 'selected-inappropriate' : ''}"
+            data-eval-id="${c.id}"
+            data-eval-choice="inappropriate"
+            aria-pressed="${choice === 'inappropriate' ? 'true' : 'false'}"
+          >
+            👎 NOT APPROPRIATE
+          </button>
+        </div>
+      </div>
+
+      ${feedbackHtml}
+    </div>
+  `;
+}
+
+/* ===== POST CARD RENDERER ===== */
+function renderPostCard(post, commentsToShow, isReadOnlyExplore) {
+  const liked = Boolean(State.likedPosts[post.id]);
+  const likeCount = post.likes + (liked ? 1 : 0);
+
+  return `
+    <article class="post-card" id="post-card-${post.id}">
+      <div class="post-header">
+        <div class="author-info">
+          <div class="avatar" style="background:${post.avatarBg};color:${post.avatarColor}">${esc(post.avatarInitials)}</div>
+          <div>
+            <span class="author-name">${esc(post.authorName)}</span>
+            <span class="author-meta">${esc(post.handle)} · ${esc(post.time)}</span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="topic-pill">${esc(post.topic)}</span>
+          ${speakBtn(post.authorName + ' posted: ' + post.text, 'Listen to post by ' + post.authorName)}
+        </div>
+      </div>
+
+      <p class="post-body-text">${esc(post.text)}</p>
+      ${renderAttachment(post)}
+
+      <div class="post-stats-row">
+        <span>👍 ${likeCount} Likes</span>
+        <span>💬 ${commentsToShow.length} Comments · ↗ ${post.shares} Shares</span>
+      </div>
+
+      <div class="post-actions-bar">
+        <button type="button" class="social-action-btn ${liked ? 'liked' : ''}" data-like-post="${post.id}" aria-pressed="${liked ? 'true' : 'false'}">
+          👍 ${liked ? 'Liked' : 'Like'}
+        </button>
+        <button type="button" class="social-action-btn" data-comment-post="${post.id}">
+          💬 Comment (${commentsToShow.length})
+        </button>
+        <button type="button" class="social-action-btn" data-share-post="${post.id}">
+          ↗ Share
+        </button>
+      </div>
+
+      <div class="comments-list">
+        <div class="comments-section-title">
+          <span>Student Comments (${commentsToShow.length})</span>
+          <span>${isReadOnlyExplore ? 'Click "Evaluate in Feed" to check a comment' : 'Evaluate each comment below'}</span>
+        </div>
+        ${isReadOnlyExplore
+          ? commentsToShow.map(c => {
+              const decision = State.decisions[c.id];
+              return `
+                <div class="comment-card">
+                  <div class="comment-top">
+                    <div class="comment-author-wrap">
+                      <div class="avatar avatar-sm" style="background:${c.avatarBg};color:${c.avatarColor}">${esc(c.avatarInitials)}</div>
+                      <div>
+                        <span class="author-name" style="font-size:0.92rem">${esc(c.authorName)} <span style="font-weight:500;color:var(--text-secondary)">${esc(c.handle)} · ${esc(c.time)}</span></span>
+                      </div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:6px">
+                      ${speakBtn(c.authorName + ' commented: ' + c.text, 'Listen to comment')}
+                      <button type="button" class="btn-secondary" style="padding:4px 10px;font-size:0.78rem" data-jump-comment="${c.id}">
+                        ${decision ? '✔ Reviewed (Edit)' : 'Evaluate in Feed ▶'}
+                      </button>
+                    </div>
+                  </div>
+                  <p class="comment-bubble-text" style="margin-bottom:0">"${esc(c.text)}"</p>
+                </div>
+              `;
+            }).join('')
+          : commentsToShow.map(c => renderCommentInteractive(c)).join('')
+        }
+      </div>
+    </article>
+  `;
+}
+
+/* ===== VIEW TEMPLATES ===== */
+const Views = {
+  home() {
+    const m = getMetrics();
+    return `
+      <section class="hero-banner">
+        <span class="hero-eyebrow">Grade 9 Digital Citizenship Activity</span>
+        <h1>Clean the Feed — Cyberbullying Check</h1>
+        <p>
+          Practice recognizing respectful comments, hurtful insults, unclear sarcasm, and patterns of cyberbullying inside a familiar social media feed.
+        </p>
+        <div class="hero-btn-row">
+          <button type="button" class="btn-primary" data-nav="clean">
+            Start Cleaning the Feed (${m.reviewedCount}/12) ▶
+          </button>
+          <button type="button" class="btn-secondary" data-speak="${esc(APP_INSTRUCTIONS)}">
+            🔊 READ INSTRUCTIONS
+          </button>
+          <button type="button" class="btn-secondary" data-nav="explore">
+            Browse Posts First
+          </button>
+        </div>
+      </section>
+
+      <section class="post-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+          <h2 style="margin:0;font-size:1.25rem">How This Activity Works</h2>
+          ${speakBtn('Step 1: Read each post and its comments. Step 2: Decide whether each comment is Appropriate or Not Appropriate. Step 3: Read the feedback, explain your reasoning in your own words, and practice rewriting comments respectfully.', 'Listen to how this activity works')}
+        </div>
+        <div class="results-metrics-grid" style="margin-top:8px">
+          <div class="results-metric-card" style="background:var(--light-blue);border-color:#BFDBFE">
+            <strong style="color:var(--primary-blue);display:block;margin-bottom:4px">1. Read the Feed</strong>
+            <span style="font-size:0.88rem;color:var(--text-main)">Read 5 realistic Grade 9 student posts and 12 varied comments.</span>
+          </div>
+          <div class="results-metric-card" style="background:var(--soft-teal);border-color:var(--teal-border)">
+            <strong style="color:var(--teal-text);display:block;margin-bottom:4px">2. Evaluate Comments</strong>
+            <span style="font-size:0.88rem;color:var(--text-main)">Choose <strong>APPROPRIATE</strong> or <strong>NOT APPROPRIATE</strong> and get instant feedback.</span>
+          </div>
+          <div class="results-metric-card" style="background:var(--soft-purple);border-color:#DDD6FE">
+            <strong style="color:var(--purple-text);display:block;margin-bottom:4px">3. Explain & Rewrite</strong>
+            <span style="font-size:0.88rem;color:var(--text-main)">Write why you chose your answer and practice respectful replies.</span>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-page);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:14px 16px;margin-top:12px">
+          <h3 style="margin:0 0 8px;font-size:1rem">What to Look For Before You Decide:</h3>
+          <ul style="margin:0;padding-left:20px;font-size:0.92rem;color:var(--text-main)">
+            <li><strong>Respectful behavior (Light Green):</strong> Kind praise, supportive witness replies, sincere apologies, constructive suggestions, or polite disagreement with an idea.</li>
+            <li><strong>Needs more context (Light Amber):</strong> Sarcasm or teasing where the tone is unclear and could easily feel mocking in public.</li>
+            <li><strong>Hurtful behavior & Cyberbullying (Light Coral):</strong> Personal insults, public humiliation, spreading embarrassing pictures, or <em>repeatedly targeting</em> the same person across posts.</li>
+          </ul>
+        </div>
+      </section>
+    `;
+  },
+
+  explore() {
+    const topics = ['All', ...POSTS.map(p => p.topic)];
+    const filteredPosts = State.exploreFilter === 'All'
+      ? POSTS
+      : POSTS.filter(p => p.topic === State.exploreFilter);
+
+    return `
+      <div class="feed-toolbar">
+        <div>
+          <h2 style="margin:0;font-size:1.2rem">Explore the Community Feed</h2>
+          <p style="margin:2px 0 0;font-size:0.85rem;color:var(--text-secondary)">
+            Read all 5 student posts and see how classmates are replying.
+          </p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          ${topics.map(t => `
+            <button
+              type="button"
+              class="v-btn"
+              style="${State.exploreFilter === t ? 'background:var(--primary-blue);color:#fff;border-color:var(--primary-blue)' : ''}"
+              data-filter-topic="${esc(t)}"
+            >${esc(t)}</button>
+          `).join('')}
+        </div>
+      </div>
+      ${filteredPosts.map(post => {
+        const postComments = COMMENTS.filter(c => c.postId === post.id);
+        return renderPostCard(post, postComments, true);
+      }).join('')}
+    `;
+  },
+
+  clean() {
+    const m = getMetrics();
+    const toolbar = `
+      <div class="feed-toolbar">
+        <div>
+          <h2 style="margin:0;font-size:1.2rem">Clean the Feed — Evaluate Comments</h2>
+          <p style="margin:2px 0 0;font-size:0.85rem;color:var(--text-secondary)">
+            Decide if each comment is <strong>APPROPRIATE</strong> or <strong>NOT APPROPRIATE</strong>, then explain why.
+          </p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+          <div class="mode-switch" role="group" aria-label="Feed display mode">
+            <button type="button" class="mode-btn ${State.cleanMode === 'feed' ? 'active' : ''}" data-clean-mode="feed">
+              Full Feed (All 12)
+            </button>
+            <button type="button" class="mode-btn ${State.cleanMode === 'step' ? 'active' : ''}" data-clean-mode="step">
+              One Comment at a Time (${State.stepIndex + 1}/12)
+            </button>
+          </div>
+          ${speakBtn(APP_INSTRUCTIONS, 'Read activity instructions')}
+        </div>
+      </div>
+    `;
+
+    if (State.cleanMode === 'step') {
+      const currentComment = COMMENTS[State.stepIndex] || COMMENTS[0];
+      const parentPost = POSTS.find(p => p.id === currentComment.postId) || POSTS[0];
+      return `
+        ${toolbar}
+        <div class="feed-toolbar" style="background:var(--light-blue);border-color:#BFDBFE">
+          <button type="button" class="btn-secondary" data-step-delta="-1" ${State.stepIndex === 0 ? 'disabled' : ''}>
+            ◀ Previous Comment
+          </button>
+          <strong style="color:var(--primary-blue)">
+            Viewing Comment ${State.stepIndex + 1} of ${COMMENTS.length} (${esc(currentComment.situationLabel)})
+          </strong>
+          <button type="button" class="btn-primary" data-step-delta="1">
+            ${State.stepIndex === COMMENTS.length - 1 ? 'Finish & View Progress ▶' : 'Next Comment ▶'}
+          </button>
+        </div>
+        ${renderPostCard(parentPost, [currentComment], false)}
+      `;
+    }
+
+    return `
+      ${toolbar}
+      ${POSTS.map(post => {
+        const postComments = COMMENTS.filter(c => c.postId === post.id);
+        return renderPostCard(post, postComments, false);
+      }).join('')}
+      <div class="post-card" style="text-align:center;background:var(--light-blue);border-color:#BFDBFE">
+        <h3 style="margin:0 0 6px">Finished Reviewing the Feed?</h3>
+        <p style="margin:0 0 14px;color:var(--text-secondary)">
+          You have evaluated <strong>${m.reviewedCount} of ${m.total}</strong> comments and saved <strong>${m.writtenCount}</strong> written reflections.
+        </p>
+        <button type="button" class="btn-primary" data-nav="progress">
+          View My Progress & Completion Summary ▶
+        </button>
+      </div>
+    `;
+  },
+
+  safety() {
+    const witnessPrompt =
+      "A classmate keeps getting mean comments on every video they post, and someone shared an embarrassing screenshot to make fun of them. As a witness, what safe steps would you take?";
+    return `
+      <section class="post-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px">
+          <div>
+            <span class="hero-eyebrow">Grade 9 Digital Safety Guide</span>
+            <h2 style="margin:4px 0 0;font-size:1.4rem">How to Recognize & Respond to Cyberbullying</h2>
+          </div>
+          ${speakBtn('How to recognize and respond to cyberbullying. Not every negative opinion is cyberbullying. Look at wording, context, targeting, repetition, and harm.', 'Listen to safety guide')}
+        </div>
+        <p style="color:var(--text-secondary);margin-top:0">
+          Not every disagreement or awkward comment is cyberbullying. Use these five questions before you judge a comment or reply online:
+        </p>
+
+        <div class="results-metrics-grid">
+          ${SAFETY_TIPS.map(tip => `
+            <div class="results-metric-card" style="text-align:left">
+              <span class="topic-pill" style="display:inline-block;margin-bottom:6px">${esc(tip.badge)}</span>
+              <h3 style="margin:0 0 6px;font-size:1rem">${esc(tip.title)}</h3>
+              <p style="margin:0 0 10px;font-size:0.88rem;color:var(--text-secondary)">${esc(tip.text)}</p>
+              ${speakBtn(tip.title + '. ' + tip.text, 'Listen to ' + tip.title)}
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
+      <section class="post-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px">
+          <h3 style="margin:0;font-size:1.15rem">Practice Scenario: What Would You Do as a Witness?</h3>
+          ${speakBtn(witnessPrompt, 'Listen to witness scenario')}
+        </div>
+        <p style="margin:0 0 10px">${esc(witnessPrompt)}</p>
+        <label for="witnessTextarea" style="font-weight:700;font-size:0.9rem;display:block;margin-bottom:6px">
+          Write your safe witness plan:
+        </label>
+        <textarea
+          id="witnessTextarea"
+          class="reflection-textarea"
+          placeholder="Example: I would send my classmate a private supportive message, refuse to forward the screenshot, report the comment on the app, and tell a counselor or trusted adult..."
+        >${esc(State.witnessPlan)}</textarea>
+        <div class="reflection-actions">
+          <button type="button" class="btn-primary" id="btnSaveWitness">SAVE WITNESS PLAN</button>
+          ${State.witnessSaved ? `<span class="saved-pill">✔ Witness Plan Saved!</span>` : ''}
+        </div>
+      </section>
+    `;
+  },
+
+  progress() {
+    const m = getMetrics();
+    const summarySpeech =
+      `Activity Summary. You reviewed ${m.reviewedCount} of ${m.total} comments. ` +
+      `You matched the reference classification on ${m.correctCount} of ${m.total} comments, ` +
+      `and completed ${m.writtenCount} written activities. ` +
+      `Key lessons: First, disagree with ideas respectfully without attacking people. ` +
+      `Second, consider context and recognize that repeated targeted hostility is cyberbullying.`;
+
+    return `
+      <section class="results-banner">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABrklEQVR4nO2bMXKEMAxFtZlUuUIqmlwzwzVpUuUKaTcVMx4jYWx/oZWtV7JrWf8jGcwAURAEM/NABHn+/T4RcVp4fHx2aWgebClaosWM6gGvKDynxoi3msAexBPV5XnJKS/COUrVUKwAz+KJyvlXtcCInBrg/ezvnOkQDRhF/I6kJ1qAOzja2d/hdE1fAe93TLKtS/PYr+8fYCZHDhWALv8e8YjxObk+SAts68Imikpeio2I390CUhL58ZZSTmNs68LGkI5fpasCNMVz467OVwPsKiCJ7F3EtOLuNBuQuq69Ukuk87ZWwfT3AWGAdQLWhAGtAxELUC+IhRhWAXebgJqvywCry1+O2Z3glcm1N0O9J+HwyBi1G0TvBVpjcKSPytUMIMKuC8h2Sw1QvQyiktZca9TvA7Q2QyhUW6CE1YbqthbwQBhgnYA1YYB1AtaEAdYJWDO9AbEXgEV1ShhgnYA17Dt0o74hQnR8b3D6CggDuIO9r6C/KpyuqADph9GqQNJzWgGjmHCmI1qg9AfvVVDKv0qcpxukqyeuqgW8VENNnvHVGGJiz98NBsHk/APjH7cNy0WdfgAAAABJRU5ErkJggg==" alt="Completion Trophy" class="results-trophy">
+        <h2 style="margin:0 0 6px;font-size:1.65rem">
+          ${State.missionFinished ? '🎉 Activity Complete — Great Job!' : m.reviewedCount === m.total ? 'All 12 Comments Reviewed!' : 'Your Activity Progress'}
+        </h2>
+        <p style="margin:0 auto 12px;max-width:56ch;color:var(--text-main)">
+          Here is your summary for <strong>Clean the Feed — Cyberbullying Check</strong>.
+        </p>
+        ${speakBtn(summarySpeech, 'Listen to final results summary')}
+
+        <div class="results-metrics-grid">
+          <div class="results-metric-card">
+            <span class="big-num">${m.reviewedCount} / ${m.total}</span>
+            <span class="stat-label">Comments Reviewed</span>
+          </div>
+          <div class="results-metric-card">
+            <span class="big-num">${m.correctCount} / ${m.total}</span>
+            <span class="stat-label">Correct Classifications</span>
+          </div>
+          <div class="results-metric-card">
+            <span class="big-num">${m.writtenCount}</span>
+            <span class="stat-label">Completed Written Activities</span>
+          </div>
+        </div>
+
+        <div class="lessons-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+            <h3 style="margin:0;font-size:1.05rem">Key Lessons to Remember</h3>
+            ${speakBtn('Key Lesson 1: Criticizing an idea or disagreeing politely is very different from insulting or humiliating a person. Key Lesson 2: Always pause to check context, and remember that repeated targeted attacks online are a sign of cyberbullying.', 'Listen to key lessons')}
+          </div>
+          <ul style="margin:0;padding-left:20px;font-size:0.93rem">
+            <li style="margin-bottom:6px">
+              <strong>Focus on ideas, not personal attacks:</strong> Respectful disagreement and constructive feedback help people grow, while personal insults and public humiliation cause harm.
+            </li>
+            <li>
+              <strong>Check context and spot patterns:</strong> Sarcasm can easily be misunderstood in text, and repeatedly targeting someone across posts or spreading embarrassing photos turns into cyberbullying.
+            </li>
+          </ul>
+        </div>
+
+        ${State.missionFinished ? `
+          <div class="feedback-card fb-respectful" style="text-align:left;margin-bottom:16px">
+            <strong>✔ Mission Completed!</strong> You have finished reviewing the feed and practicing respectful digital citizenship. You can still review your answers below or click <strong>TRY AGAIN</strong> to practice from the start.
+          </div>
+        ` : ''}
+
+        <div class="hero-btn-row" style="justify-content:center;margin-top:14px">
+          <button type="button" class="btn-secondary" id="btnTryAgain">
+            ↺ TRY AGAIN
+          </button>
+          <button type="button" class="btn-primary" id="btnFinishMission">
+            ✔ FINISH
+          </button>
+        </div>
+      </section>
+
+      <section class="post-card">
+        <h3 style="margin:0 0 12px;font-size:1.15rem">Review Your 12 Comment Decisions & Written Responses</h3>
+        ${COMMENTS.map(c => {
+          const d = State.decisions[c.id];
+          const ok = d === c.expected;
+          const why = State.explanations[c.id] || '';
+          const rw = State.rewrites[c.id] || '';
+          return `
+            <div class="comment-card" style="margin-bottom:10px">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+                <strong>#${c.id} · ${esc(c.authorName)} (${esc(c.handle)}) — <span style="color:var(--primary-blue)">${esc(c.situationLabel)}</span></strong>
+                <button type="button" class="btn-secondary" style="padding:4px 10px;font-size:0.78rem" data-jump-comment="${c.id}">
+                  ${d ? 'Edit in Feed' : 'Evaluate Now ▶'}
+                </button>
+              </div>
+              <p style="margin:0 0 6px;font-size:0.9rem;color:var(--text-secondary)">"${esc(c.text)}"</p>
+              <div style="font-size:0.86rem">
+                <span><strong>Your choice:</strong> ${d ? esc(d.toUpperCase()) : 'Not evaluated yet'}</span>
+                ${d ? ` · <strong style="color:${ok ? 'var(--teal-text)' : 'var(--amber-text)'}">${ok ? '✔ Correct' : '🤔 Review Feedback'}</strong>` : ''}
+                ${why ? `<div style="margin-top:4px"><strong>Your explanation:</strong> ${esc(why)}</div>` : ''}
+                ${rw ? `<div style="margin-top:2px"><strong>Your respectful version:</strong> "${esc(rw)}"</div>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </section>
+    `;
+  }
+};
+
+/* ===== MAIN RENDER ===== */
+function renderApp() {
+  updateHeaderAndSidebars();
+  const mainEl = document.getElementById('mainFeedContent');
+  if (!mainEl) return;
+  const renderer = Views[State.view] || Views.clean;
+  mainEl.innerHTML = renderer();
+}
+
+/* ===== EVENT DELEGATION & HANDLERS ===== */
+function bindEvents() {
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+
+    /* 1. Brand click -> Home */
+    if (btn.id === 'brandHomeBtn') {
+      State.view = 'home';
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    /* 2. Read Instructions button */
+    if (btn.id === 'btnReadInstructions') {
+      Speech.speak(APP_INSTRUCTIONS);
+      return;
+    }
+
+    /* 3. Global Voice Controls */
+    if (btn.id === 'vPlay') {
+      Speech.speak(State.lastSpokenText || APP_INSTRUCTIONS);
+      return;
+    }
+    if (btn.id === 'vPause') {
+      Speech.pause();
+      return;
+    }
+    if (btn.id === 'vResume') {
+      Speech.resume();
+      return;
+    }
+    if (btn.id === 'vStop') {
+      Speech.stop();
+      return;
+    }
+    if (btn.id === 'vRepeat') {
+      Speech.speak(State.lastSpokenText || APP_INSTRUCTIONS);
+      return;
+    }
+    if (btn.id === 'vMute') {
+      State.muted = !State.muted;
+      btn.setAttribute('aria-pressed', State.muted ? 'true' : 'false');
+      btn.textContent = State.muted ? '🔇 UNMUTE' : '🔊 MUTE';
+      if (State.muted) Speech.stop();
+      return;
+    }
+
+    /* 4. Speak any text button */
+    if (btn.dataset.speak) {
+      Speech.speak(btn.dataset.speak);
+      return;
+    }
+
+    /* 5. Navigation buttons */
+    if (btn.dataset.nav) {
+      State.view = btn.dataset.nav;
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    /* 6. Clean Mode switch (Full Feed vs Step-by-Step) */
+    if (btn.dataset.cleanMode) {
+      State.cleanMode = btn.dataset.cleanMode;
+      renderApp();
+      return;
+    }
+
+    /* 7. Step-by-Step Prev/Next */
+    if (btn.dataset.stepDelta) {
+      const delta = Number(btn.dataset.stepDelta);
+      if (State.stepIndex === COMMENTS.length - 1 && delta > 0) {
+        State.view = 'progress';
+        renderApp();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      State.stepIndex = Math.max(0, Math.min(COMMENTS.length - 1, State.stepIndex + delta));
+      renderApp();
+      return;
+    }
+
+    /* 8. Explore topic filter */
+    if (btn.dataset.filterTopic) {
+      State.exploreFilter = btn.dataset.filterTopic;
+      renderApp();
+      return;
+    }
+
+    /* 9. Next Safety Tip */
+    if (btn.dataset.action === 'next-tip') {
+      State.tipIndex = (State.tipIndex + 1) % SAFETY_TIPS.length;
+      updateHeaderAndSidebars();
+      return;
+    }
+
+    /* 10. Quick Jump to Comment */
+    if (btn.dataset.jumpComment) {
+      const cid = Number(btn.dataset.jumpComment);
+      const idx = COMMENTS.findIndex(c => c.id === cid);
+      State.view = 'clean';
+      if (State.cleanMode === 'step' && idx >= 0) {
+        State.stepIndex = idx;
+      }
+      renderApp();
+      setTimeout(() => {
+        const card = document.getElementById('comment-card-' + cid);
+        if (card) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          card.classList.add('active-focus');
+          setTimeout(() => card.classList.remove('active-focus'), 1800);
+        }
+      }, 60);
+      return;
+    }
+
+    /* 11. Like / Comment / Share social controls */
+    if (btn.dataset.likePost) {
+      const pid = Number(btn.dataset.likePost);
+      State.likedPosts[pid] = !State.likedPosts[pid];
+      persistState();
+      renderApp();
+      return;
+    }
+    if (btn.dataset.commentPost) {
+      const pid = Number(btn.dataset.commentPost);
+      const firstComment = COMMENTS.find(c => c.postId === pid);
+      if (State.view !== 'clean') {
+        State.view = 'clean';
+        State.cleanMode = 'feed';
+        renderApp();
+      }
+      if (firstComment) {
+        const el = document.getElementById('comment-card-' + firstComment.id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      return;
+    }
+    if (btn.dataset.sharePost) {
+      showToast('Tip: Before sharing any post, pause and ask if sharing it is kind, helpful, and safe for everyone involved.');
+      return;
+    }
+
+    /* 12. Evaluate Comment: APPROPRIATE vs NOT APPROPRIATE */
+    if (btn.dataset.evalId && btn.dataset.evalChoice) {
+      const cid = Number(btn.dataset.evalId);
+      const choice = btn.dataset.evalChoice;
+      State.decisions[cid] = choice;
+      persistState();
+      renderApp();
+      const commentObj = COMMENTS.find(c => c.id === cid);
+      if (commentObj) {
+        const msg = choice === commentObj.expected ? commentObj.feedbackCorrect : commentObj.feedbackRetry;
+        Speech.speak(msg);
+      }
+      return;
+    }
+
+    /* 13. Reconsider / Change Answer */
+    if (btn.dataset.reconsiderId) {
+      const cid = Number(btn.dataset.reconsiderId);
+      delete State.decisions[cid];
+      persistState();
+      renderApp();
+      showToast('You can now choose a new answer for Comment #' + cid + '.');
+      return;
+    }
+
+    /* 14. Save Written Explanation & Respectful Rewrite */
+    if (btn.dataset.saveReflection) {
+      const cid = Number(btn.dataset.saveReflection);
+      const whyEl = document.getElementById('why-input-' + cid);
+      const rwEl = document.getElementById('rewrite-input-' + cid);
+      const whyVal = whyEl ? whyEl.value.trim() : '';
+      const rwVal = rwEl ? rwEl.value.trim() : '';
+      if (!whyVal && !rwVal) {
+        showToast('Write a short explanation or respectful rewrite before saving.');
+        return;
+      }
+      State.explanations[cid] = whyEl ? whyEl.value : '';
+      State.rewrites[cid] = rwEl ? rwEl.value : '';
+      State.savedFlags[cid] = true;
+      persistState();
+      renderApp();
+      showToast('Saved your response for Comment #' + cid + '!');
+      Speech.speak('Your response has been saved. Great reflection in your own words!');
+      return;
+    }
+
+    /* 15. Toggle Example Hint */
+    if (btn.dataset.toggleHint) {
+      const cid = Number(btn.dataset.toggleHint);
+      State.showHint[cid] = !State.showHint[cid];
+      renderApp();
+      return;
+    }
+
+    /* 16. Save Witness Plan in Safety Tips */
+    if (btn.id === 'btnSaveWitness') {
+      const wt = document.getElementById('witnessTextarea');
+      const val = wt ? wt.value.trim() : '';
+      if (!val) {
+        showToast('Please write a sentence describing what you would do as a witness.');
+        return;
+      }
+      State.witnessPlan = wt.value;
+      State.witnessSaved = true;
+      persistState();
+      renderApp();
+      showToast('Witness action plan saved!');
+      Speech.speak('Witness action plan saved. Supporting classmates privately and reporting harmful posts helps everyone stay safe.');
+      return;
+    }
+
+    /* 17. Completion Screen: TRY AGAIN & FINISH */
+    if (btn.id === 'btnTryAgain') {
+      const modal = document.getElementById('resetModal');
+      if (modal) modal.hidden = false;
+      return;
+    }
+    if (btn.id === 'btnCancelReset') {
+      const modal = document.getElementById('resetModal');
+      if (modal) modal.hidden = true;
+      return;
+    }
+    if (btn.id === 'btnConfirmReset') {
+      State.decisions = {};
+      State.explanations = {};
+      State.rewrites = {};
+      State.savedFlags = {};
+      State.showHint = {};
+      State.witnessPlan = '';
+      State.witnessSaved = false;
+      State.missionFinished = false;
+      State.stepIndex = 0;
+      State.view = 'clean';
+      persistState();
+      const modal = document.getElementById('resetModal');
+      if (modal) modal.hidden = true;
+      renderApp();
+      showToast('Activity reset! You can now try Clean the Feed again.');
+      Speech.speak('Activity reset. Ready to start again.');
+      return;
+    }
+    if (btn.id === 'btnFinishMission') {
+      State.missionFinished = true;
+      const m = getMetrics();
+      renderApp();
+      const msg = `Congratulations on finishing Clean the Feed! You reviewed ${m.reviewedCount} of ${m.total} comments and practiced building a kinder, safer online community.`;
+      showToast('Activity complete! Great job!');
+      Speech.speak(msg);
+      return;
+    }
+  });
+
+  /* Preserve typed text in textareas as student types */
+  document.addEventListener('input', e => {
+    const t = e.target;
+    if (!t) return;
+    if (t.dataset.whyId) {
+      const cid = Number(t.dataset.whyId);
+      State.explanations[cid] = t.value;
+      State.savedFlags[cid] = false;
+      persistState();
+    } else if (t.dataset.rewriteId) {
+      const cid = Number(t.dataset.rewriteId);
+      State.rewrites[cid] = t.value;
+      State.savedFlags[cid] = false;
+      persistState();
+    } else if (t.id === 'witnessTextarea') {
+      State.witnessPlan = t.value;
+      State.witnessSaved = false;
+      persistState();
+    }
+  });
+
+  /* Voice Speed Selector */
+  document.addEventListener('change', e => {
+    if (e.target && e.target.id === 'vRate') {
+      State.rate = Number(e.target.value) || 1.0;
+    }
+  });
+}
+
+/* ===== INITIALIZE APPLICATION ===== */
+document.addEventListener('DOMContentLoaded', () => {
+  loadSavedState();
+  Speech.init();
+  bindEvents();
+  renderApp();
+});
+
+</script>
+</body>
+</html>
